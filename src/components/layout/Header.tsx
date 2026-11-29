@@ -28,7 +28,7 @@ export function Logo({ tone = "default" }: { tone?: "default" | "light" }) {
         </span>
       ) : (
         <span className="mt-1 mb-1 block">
-          <SignLogo />
+          <SignLogo tone={light ? "light" : "dark"} />
         </span>
       )}
     </Link>

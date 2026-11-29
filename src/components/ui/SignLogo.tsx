@@ -1,28 +1,34 @@
 import logo from '../../assets/fukinotou-logo.svg'
+import logoDark from '../../assets/fukinotou-logo-dark.svg'
 import { useSite } from '../../content/site'
 
 /**
  * 宿名のロゴ。宿の看板の「ふきのとう」の文字（Yuto からいただいた画像）をなぞって、
  * きれいなベクター画像に作り直したもの（Yuto の指示、2026年11月29日）。
- * ヘッダー・フッターでは木の板（`.sign-board`）の上に、ヒーローでは写真の上にそのまま置く。
+ * 「ふ・と・う」は「き」と同じ高さにそろえ、「の」は看板のまま小さめ。
+ * 白い背景（ヘッダー）では茶色の文字、濃い背景（ヒーロー・フッター）では白い文字を使う。
  * 英語の表示では使わない。読み上げは宿名をそのまま読む。
  */
-export function SignLogo({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
+export function SignLogo({ size = 'sm', tone = 'dark' }: { size?: 'sm' | 'lg'; tone?: 'dark' | 'light' }) {
   const site = useSite()
   if (size === 'lg') {
     return (
       <img
         src={logo}
         alt={site.name}
-        width={2604}
-        height={875}
+        width={2600}
+        height={852}
         className="h-auto w-[15rem] drop-shadow-[0_3px_6px_rgb(0_0_0/0.45)] sm:w-[24rem]"
       />
     )
   }
   return (
-    <span className="sign-board inline-flex items-center rounded-md px-3 py-1.5">
-      <img src={logo} alt={site.name} width={2604} height={875} className="h-[1.9rem] w-auto" />
-    </span>
+    <img
+      src={tone === 'light' ? logo : logoDark}
+      alt={site.name}
+      width={2600}
+      height={852}
+      className="h-[2.1rem] w-auto"
+    />
   )
 }
