@@ -12,7 +12,6 @@
   /* 見出し：日本語は明朝、英語の添え字（eyebrow）はセリフ体（azami-demo のエディトリアルな見出しにならう） */
   --font-serif: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
-  --font-sign: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'M PLUS Rounded 1c', var(--font-sans);
 
   /* 背景（白。Yuto の指示、2026年11月21日）。cream はページ、paper はヘッダーなどの背景 */
   --color-cream: #ffffff;
@@ -153,7 +152,7 @@
   }
 }
 
-/* 看板風のロゴ（木の板に白い丸文字。宿の看板の雰囲気に合わせた。Yuto の指示、2026年11月29日） */
+/* 看板風のロゴ（白い背景の上でロゴの白い文字を見せる木の板。Yuto の指示、2026年11月29日） */
 @layer components {
   .sign-board {
     background-color: var(--color-wood-dark);
@@ -170,17 +169,5 @@
       inset 0 1px 0 color-mix(in srgb, white 15%, transparent),
       inset 0 -2px 0 color-mix(in srgb, black 25%, transparent),
       0 2px 6px color-mix(in srgb, black 25%, transparent);
-  }
-  .sign-text {
-    font-family: var(--font-sign);
-    font-weight: 900;
-    color: white;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
-    /* 白い文字を少し浮き上がらせて立体的に見せる */
-    text-shadow:
-      0 1px 0 color-mix(in srgb, white 80%, var(--color-wood)),
-      0 2px 0 color-mix(in srgb, white 55%, var(--color-wood)),
-      0 3px 4px color-mix(in srgb, black 55%, transparent);
   }
 }
