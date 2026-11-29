@@ -9,6 +9,8 @@ import { useAutoSlide } from '../ui/useAutoSlide'
 /** トップページ冒頭の写真のスライド（動きを減らす設定のときは自動で切り替えない） */
 export function HeroSlider() {
   const site = useSite()
+  // 日本語の2行の言葉は、決めた位置で改行し、行の途中では折り返さない
+  const fitLines = site.lang !== 'en'
   const ui = useUi()
   const slides = site.heroImages
   const current = useAutoSlide(slides.length)
@@ -44,9 +46,13 @@ export function HeroSlider() {
             {site.lang === 'en' ? site.name : <SignLogo size="lg" />}
           </h1>
           {site.catchcopy && site.catchcopy.length > 0 ? (
-            <p className="mt-4 max-w-xl font-serif text-xl leading-[1.9] font-medium text-white sm:text-2xl">
+            <p
+              className={`mt-4 max-w-xl font-serif leading-[1.9] font-medium text-white sm:text-2xl ${fitLines ? 'text-[length:min(1.25rem,var(--cc-fit))]' : 'text-xl'}`}
+              style={fitLines ? ({ '--cc-fit': `calc((100vw - 48px) / ${lineEm(site.catchcopy)})` } as React.CSSProperties) : undefined}
+            >
               {site.catchcopy.map((line, i) => (
-                <span key={i} className="block">
+                // 1行ずつ折り返さずに出す（スマホでは文字の大きさを画面の幅に合わせる。Yuto の指示、2026年11月29日）
+                <span key={i} className={fitLines ? "block whitespace-nowrap" : "block"}>
                   {line}
                 </span>
               ))}
@@ -67,4 +73,10 @@ export function HeroSlider() {
 
     </section>
   )
+}
+
+/** いちばん長い行の幅（全角1・半角0.5で数え、字間の分を少し足す） */
+function lineEm(lines: string[]) {
+  const em = (t: string) => [...t].reduce((n, c) => n + (c.charCodeAt(0) < 0x100 ? 0.55 : 1.02), 0)
+  return Math.max(...lines.map(em)).toFixed(2)
 }
