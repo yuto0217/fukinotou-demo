@@ -35,11 +35,11 @@ export const inn: InnConfig = {
   ],
   points: [
     {
-      text: 'あたたかいおもてなし',
-      description: '1981年から、八ヶ岳のふもとでお客様をお迎えしています。周辺の観光地やお店のご案内、小さなお子さま連れのご家族への心配りなど、また泊まりに来たいと思っていただけるような、あたたかいおもてなしを目指しています。',
+      text: 'ほっとする、アットホームな空間',
+      description: '木造りの小さな館内に、暖炉のある談話室がございます。絵本やマンガ、お茶のセットをご用意しており、まるでご自宅にいるようにくつろいでいただけます。肌寒い夜は暖炉のそばでゆっくりお過ごしください。',
       photos: [
-        { label: '宿の玄関の写真', alt: 'ペンション ふきのとうの玄関', tone: 'wood' },
-        { label: '庭の草花の写真', alt: '入口までの庭に咲く草花', tone: 'moss' },
+        { label: '談話室の暖炉の写真', alt: '談話室の暖炉', tone: 'kaki' },
+        { label: '絵本やマンガのある談話室の写真', alt: '絵本やマンガのある談話室', tone: 'wood' },
       ],
     },
     {
@@ -51,11 +51,11 @@ export const inn: InnConfig = {
       ],
     },
     {
-      text: '暖炉のある、アットホームな談話室',
-      description: '木造りの館内に、暖炉のある談話室がございます。絵本やマンガ、お茶のセットもご用意しており、肌寒い夜も暖炉のそばでご自宅のようにくつろいでいただけます。',
+      text: 'あたたかいおもてなし',
+      description: '1981年から、八ヶ岳のふもとでお客様をお迎えしています。周辺の観光地やお店のご案内、小さなお子さま連れのご家族への心配りなど、また泊まりに来たいと思っていただけるような、あたたかいおもてなしを目指しています。',
       photos: [
-        { label: '談話室の暖炉の写真', alt: '談話室の暖炉', tone: 'kaki' },
-        { label: '絵本やマンガのある談話室の写真', alt: '絵本やマンガのある談話室', tone: 'wood' },
+        { label: '宿の玄関の写真', alt: 'ペンション ふきのとうの玄関', tone: 'wood' },
+        { label: '庭の草花の写真', alt: '入口までの庭に咲く草花', tone: 'moss' },
       ],
     },
   ],
@@ -104,11 +104,11 @@ export const inn: InnConfig = {
     ],
     points: [
       {
-        text: 'Warm hospitality',
-        description: 'We have welcomed guests at the foot of Yatsugatake since 1981. From tips on local sights and shops to care for families with small children, we aim for warm hospitality that makes you want to stay with us again.',
+        text: 'A relaxing, homey space',
+        description: 'Our small wooden pension has a lounge with a fireplace, picture books, manga and a tea set, where you can relax just as if you were at home. On chilly nights, take your time by the fire.',
         photos: [
-          { label: 'Photo of the entrance', alt: 'The entrance of Pension Fukinotou' },
-          { label: 'Photo of the garden flowers', alt: 'Flowers along the path to the entrance' },
+          { label: 'Photo of the fireplace in the lounge', alt: 'The fireplace in the lounge' },
+          { label: 'Photo of the lounge with picture books and manga', alt: 'The lounge with picture books and manga' },
         ],
       },
       {
@@ -120,11 +120,11 @@ export const inn: InnConfig = {
         ],
       },
       {
-        text: 'A homey lounge with a fireplace',
-        description: 'Our wooden pension has a lounge with a fireplace, picture books, manga and a tea set. Even on chilly nights, you can relax by the fire as if you were at home.',
+        text: 'Warm hospitality',
+        description: 'We have welcomed guests at the foot of Yatsugatake since 1981. From tips on local sights and shops to care for families with small children, we aim for warm hospitality that makes you want to stay with us again.',
         photos: [
-          { label: 'Photo of the fireplace in the lounge', alt: 'The fireplace in the lounge' },
-          { label: 'Photo of the lounge with picture books and manga', alt: 'The lounge with picture books and manga' },
+          { label: 'Photo of the entrance', alt: 'The entrance of Pension Fukinotou' },
+          { label: 'Photo of the garden flowers', alt: 'Flowers along the path to the entrance' },
         ],
       },
     ],
