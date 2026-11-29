@@ -4,6 +4,7 @@ import { languages, useLang, useUi } from "../../content/i18n";
 import { hasEnglish, useSite } from "../../content/site";
 import { BookingLink } from "../ui/BookingLink";
 import { Icon } from "../ui/Icon";
+import { SignLogo } from "../ui/SignLogo";
 
 /** ロゴ（地名の添え字＋宿名）。濃い背景の上では明るい色を使う */
 export function Logo({ tone = "default" }: { tone?: "default" | "light" }) {
@@ -19,11 +20,17 @@ export function Logo({ tone = "default" }: { tone?: "default" | "light" }) {
       >
         {site.area}
       </span>
-      <span
-        className={`mt-0.5 font-serif leading-tight font-medium sm:whitespace-nowrap ${site.lang === 'en' ? 'text-base max-[359px]:text-sm sm:text-lg' : 'text-lg tracking-wider'} ${light ? "text-paper" : "text-mori-dark"}`}
-      >
-        {site.name}
-      </span>
+      {site.lang === 'en' ? (
+        <span
+          className={`mt-0.5 font-serif leading-tight font-medium sm:whitespace-nowrap text-base max-[359px]:text-sm sm:text-lg ${light ? "text-paper" : "text-mori-dark"}`}
+        >
+          {site.name}
+        </span>
+      ) : (
+        <span className="mt-1 mb-1 block">
+          <SignLogo />
+        </span>
+      )}
     </Link>
   );
 }
