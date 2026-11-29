@@ -18,7 +18,7 @@ export const inn: InnConfig = {
   area: '八ヶ岳・原村',
   description: '八ヶ岳・原村のペンション「ペンション ふきのとう」。',
   intro: null,
-  catchcopy: null,
+  catchcopy: ['八ヶ岳山麓、標高1,200〜1,300mの高原にある、', '木造りの小さなペンションです。'],
   theme: 'sora',
   tabs: [
     { to: '/rooms', label: '客室' },
@@ -29,25 +29,33 @@ export const inn: InnConfig = {
   phone: '0266-74-2416',
   phoneButton: true,
   hero: [
-    { label: '八ヶ岳と高原の景色の写真', alt: '宿のまわりの八ヶ岳の景色', tone: 'sky' },
-    { label: '草花の咲く庭と木造の宿の写真', alt: '草花の咲く庭とペンション ふきのとう', tone: 'moss' },
-    { label: '朝食の写真', alt: '朝食', tone: 'wood' },
+    { label: '草花の咲く庭と木造りの宿の写真', alt: '草花の咲く庭とペンション ふきのとう', tone: 'moss' },
+    { label: 'まるやち湖から見る秋の八ヶ岳の写真', alt: 'まるやち湖から見る秋の八ヶ岳', tone: 'sky' },
+    { label: '食堂の朝食の写真', alt: '食堂の朝食', tone: 'wood' },
   ],
   points: [
     {
-      text: '4室だけの木造の小さな宿',
-      description: '1981年から営む、4室だけの木造の小さなペンションです。少ない組数のお客様をお迎えしています。庭には草花が咲きます。',
+      text: 'あたたかいおもてなし',
+      description: '1981年から営む小さなペンションです。少ない組数のお客様をお迎えし、また泊まりに来たいと思っていただけるような、あたたかいおもてなしを目指しています。',
       photos: [
-        { label: '宿の外観の写真', alt: '木造のペンション ふきのとう', tone: 'wood' },
-        { label: '庭の草花の写真', alt: '庭に咲く草花', tone: 'moss' },
+        { label: '宿の玄関の写真', alt: 'ペンション ふきのとうの玄関', tone: 'wood' },
+        { label: '談話室の写真', alt: '絵本やマンガのある談話室', tone: 'kaki' },
       ],
     },
     {
-      text: '標高1,200mの八ヶ岳山麓',
-      description: '八ヶ岳山麓の標高1,200〜1,300mの高原にあり、高原の散策に出かけやすい場所です。',
+      text: '高原野菜の産地 原村の朝ごはん',
+      description: '原村は高原野菜の産地で、夏には地元の野菜がたくさん並びます。朝食付きでのご宿泊を基本にしています。',
       photos: [
-        { label: '八ヶ岳の写真', alt: '八ヶ岳', tone: 'sky' },
-        { label: '高原の散策路の写真', alt: '高原の散策路', tone: 'moss' },
+        { label: '朝食のオムレツの写真', alt: '朝食のオムレツ', tone: 'wood' },
+        { label: '原村の高原野菜の写真', alt: '原村の高原野菜', tone: 'moss' },
+      ],
+    },
+    {
+      text: '八ヶ岳自然文化園まで徒歩2分',
+      description: '八ヶ岳山麓のなだらかな高原にあります。八ヶ岳自然文化園まで歩いて2分で、まるやち湖の散策にも出かけやすい場所です。',
+      photos: [
+        { label: '八ヶ岳自然文化園の写真', alt: '八ヶ岳自然文化園', tone: 'moss' },
+        { label: 'まるやち湖の写真', alt: 'まるやち湖', tone: 'sky' },
       ],
     },
   ],
@@ -55,27 +63,32 @@ export const inn: InnConfig = {
   // お部屋はどの宿でも書く。お食事は食事を出す宿は書く。温泉は宿の強みのときだけ書き、そうでなければ null
   rooms: {
     title: 'お部屋',
-    lead: '客室4室の小さな宿です。',
+    lead: 'ツインとトリプルを中心にした、ベッドの洋室です。',
     features: [
-      { title: '定員', text: '4室で、宿全体で10名前後' },
-      { title: 'アメニティ', text: null, items: ['Free Wi-Fi', '建物内はすべて禁煙', 'お部屋に洗いタオル', '浴室に石鹸・ボディソープ・シャンプー'] },
+      { title: 'ベッドタイプ', text: 'ツイン・トリプル。4ベッドのお部屋もございます' },
+      { title: '定員', text: 'お部屋により1〜4名' },
+      { title: '設備', text: null, items: ['Wi-Fi あり', 'タオルあり', '館内は全面禁煙', 'お客様用の冷蔵庫あり'] },
     ],
     photos: [
-      { label: '客室の写真', alt: '客室', tone: 'wood' },
+      { label: '客室の写真', alt: 'ベッドの客室', tone: 'wood' },
+      { label: '談話室の暖炉の写真', alt: '談話室の暖炉', tone: 'kaki' },
     ],
   },
   cuisine: {
     title: 'お料理',
-    lead: '原則として朝食付き（夕食なし）での営業です。夕食付きはご相談ください。',
-    features: [],
+    lead: 'お食事は食堂でお出しします。',
+    features: [
+      { title: '朝食', text: null, items: ['内容：パンとオムレツなど'] },
+      { title: '夕食', text: null, items: ['原則として夕食はありません（ご相談ください）'] },
+    ],
     photos: [
-      { label: '食堂の写真', alt: 'ふきのとう食堂', tone: 'wood' },
+      { label: '食堂の写真', alt: 'ふきのとうの食堂', tone: 'wood' },
     ],
   },
   bath: null,
   access: '中央自動車道 諏訪南ICから車で約15分。JR茅野駅からタクシーで約25分',
-  address: '長野県諏訪郡原村第2ペンション村',
-  bookingUrl: null,
+  address: '長野県諏訪郡原村17217-1668',
+  bookingUrl: 'https://hotel.travel.rakuten.co.jp/hotelinfo/plan/2249',
   bookingLabel: '空室を見る',
   heroBooking: true,
   en: {
@@ -83,28 +96,36 @@ export const inn: InnConfig = {
     area: 'Yatsugatake / Hara',
     description: 'Pension Fukinotou, a pension in Hara Village at the foot of the Yatsugatake Mountains.',
     intro: null,
-    catchcopy: null,
+    catchcopy: ['A small wooden pension on a highland', '1,200 to 1,300 m up at the foot of Yatsugatake.'],
     tabs: { '/rooms': 'Rooms', '/cuisine': 'Cuisine', '/access': 'Access' },
     hero: [
-      { label: 'Photo of Yatsugatake and the highland scenery', alt: 'The Yatsugatake scenery around the inn' },
       { label: 'Photo of the flower garden and the wooden pension', alt: 'The flower garden and Pension Fukinotou' },
-      { label: 'Photo of breakfast', alt: 'Breakfast' },
+      { label: 'Photo of Yatsugatake in autumn from Maruyachi Pond', alt: 'Yatsugatake in autumn seen from Maruyachi Pond' },
+      { label: 'Photo of breakfast in the dining room', alt: 'Breakfast in the dining room' },
     ],
     points: [
       {
-        text: 'A small wooden pension with only 4 rooms',
-        description: 'A small wooden pension with only 4 rooms, run since 1981. We welcome just a few groups of guests at a time. Flowers bloom in the garden.',
+        text: 'Warm hospitality',
+        description: 'A small pension run since 1981. We welcome just a few groups at a time and aim for warm hospitality that makes you want to stay with us again.',
         photos: [
-          { label: 'Photo of the pension', alt: 'The wooden Pension Fukinotou' },
-          { label: 'Photo of the garden flowers', alt: 'Flowers blooming in the garden' },
+          { label: 'Photo of the entrance', alt: 'The entrance of Pension Fukinotou' },
+          { label: 'Photo of the lounge', alt: 'The lounge with picture books and manga' },
         ],
       },
       {
-        text: 'At the foot of Yatsugatake, 1,200 m up',
-        description: 'The pension stands on a highland 1,200 to 1,300 m above sea level at the foot of the Yatsugatake Mountains, a convenient place for highland walks.',
+        text: 'Breakfast in Hara, a highland vegetable region',
+        description: 'Hara Village is known for its highland vegetables, and plenty of local produce is on sale in summer. Our stays are basically with breakfast.',
         photos: [
-          { label: 'Photo of Yatsugatake', alt: 'The Yatsugatake Mountains' },
-          { label: 'Photo of a highland walking trail', alt: 'A highland walking trail' },
+          { label: 'Photo of the breakfast omelette', alt: 'An omelette for breakfast' },
+          { label: 'Photo of Hara highland vegetables', alt: 'Highland vegetables from Hara' },
+        ],
+      },
+      {
+        text: '2 minutes on foot to Yatsugatake Nature Park',
+        description: 'The pension stands on a gentle highland at the foot of Yatsugatake. Yatsugatake Nature Park is a 2-minute walk away, and Maruyachi Pond is easy to stroll to.',
+        photos: [
+          { label: 'Photo of Yatsugatake Nature Park', alt: 'Yatsugatake Nature Park' },
+          { label: 'Photo of Maruyachi Pond', alt: 'Maruyachi Pond' },
         ],
       },
     ],
@@ -113,17 +134,24 @@ export const inn: InnConfig = {
     bookingLabel: 'Check Availability',
     rooms: {
       title: 'Rooms',
-      lead: 'A small pension with 4 guest rooms.',
+      lead: 'Western-style rooms with beds, mainly twins and triples.',
       features: [
-        { title: 'Capacity', text: '4 rooms, around 10 guests in total' },
-        { title: 'Amenities', text: null, items: ['Free Wi-Fi', 'Non-smoking throughout the building', 'Washcloths in the rooms', 'Soap, body soap and shampoo in the bathroom'] },
+        { title: 'Beds', text: 'Twin and triple rooms. Some rooms have 4 beds' },
+        { title: 'Capacity', text: '1 to 4 guests depending on the room' },
+        { title: 'Facilities', text: null, items: ['Wi-Fi', 'Towels', 'Non-smoking throughout', 'Refrigerator for guests'] },
       ],
-      photos: [{ label: 'Photo of a guest room', alt: 'A guest room' }],
+      photos: [
+        { label: 'Photo of a guest room', alt: 'A guest room with beds' },
+        { label: 'Photo of the fireplace in the lounge', alt: 'The fireplace in the lounge' },
+      ],
     },
     cuisine: {
       title: 'Cuisine',
-      lead: 'As a rule, we offer stays with breakfast only (no dinner). Please ask us about stays with dinner.',
-      features: [],
+      lead: 'Meals are served in the dining room.',
+      features: [
+        { title: 'Breakfast', text: null, items: ['Menu: bread, omelette and more'] },
+        { title: 'Dinner', text: null, items: ['As a rule, no dinner (please ask us)'] },
+      ],
       photos: [{ label: 'Photo of the dining room', alt: 'The Fukinotou dining room' }],
     },
   },
