@@ -31,31 +31,31 @@ export const inn: InnConfig = {
   hero: [
     { label: '草花の咲く庭と木造りの宿の写真', alt: '草花の咲く庭とペンション ふきのとう', tone: 'moss' },
     { label: 'まるやち湖から見る秋の八ヶ岳の写真', alt: 'まるやち湖から見る秋の八ヶ岳', tone: 'sky' },
-    { label: '食堂の朝食の写真', alt: '食堂の朝食', tone: 'wood' },
+    { label: '八ヶ岳自然文化園の芝生広場の写真', alt: '宿から歩いて2分の八ヶ岳自然文化園', tone: 'moss' },
   ],
   points: [
     {
       text: 'あたたかいおもてなし',
-      description: '1981年から営む小さなペンションです。少ない組数のお客様をお迎えし、また泊まりに来たいと思っていただけるような、あたたかいおもてなしを目指しています。',
+      description: '1981年から、八ヶ岳のふもとでお客様をお迎えしています。周辺の観光地やお店のご案内、小さなお子さま連れのご家族への心配りなど、また泊まりに来たいと思っていただけるような、あたたかいおもてなしを目指しています。',
       photos: [
         { label: '宿の玄関の写真', alt: 'ペンション ふきのとうの玄関', tone: 'wood' },
-        { label: '談話室の写真', alt: '絵本やマンガのある談話室', tone: 'kaki' },
+        { label: '庭の草花の写真', alt: '入口までの庭に咲く草花', tone: 'moss' },
       ],
     },
     {
-      text: '高原野菜の産地 原村の朝ごはん',
-      description: '原村は高原野菜の産地で、夏には地元の野菜がたくさん並びます。朝食付きでのご宿泊を基本にしています。',
+      text: '原村の高原野菜を使ったお料理',
+      description: '原村は高原野菜の産地で、夏はセロリの収穫量が日本一です。朝食のオムレツなど、地元で採れた野菜を生かしたお料理をお出ししています。',
       photos: [
         { label: '朝食のオムレツの写真', alt: '朝食のオムレツ', tone: 'wood' },
         { label: '原村の高原野菜の写真', alt: '原村の高原野菜', tone: 'moss' },
       ],
     },
     {
-      text: '八ヶ岳自然文化園まで徒歩2分',
-      description: '八ヶ岳山麓のなだらかな高原にあります。八ヶ岳自然文化園まで歩いて2分で、まるやち湖の散策にも出かけやすい場所です。',
+      text: '暖炉のある、アットホームな談話室',
+      description: '木造りの館内に、暖炉のある談話室がございます。絵本やマンガ、お茶のセットもご用意しており、肌寒い夜も暖炉のそばでご自宅のようにくつろいでいただけます。',
       photos: [
-        { label: '八ヶ岳自然文化園の写真', alt: '八ヶ岳自然文化園', tone: 'moss' },
-        { label: 'まるやち湖の写真', alt: 'まるやち湖', tone: 'sky' },
+        { label: '談話室の暖炉の写真', alt: '談話室の暖炉', tone: 'kaki' },
+        { label: '絵本やマンガのある談話室の写真', alt: '絵本やマンガのある談話室', tone: 'wood' },
       ],
     },
   ],
@@ -71,7 +71,6 @@ export const inn: InnConfig = {
     ],
     photos: [
       { label: '客室の写真', alt: 'ベッドの客室', tone: 'wood' },
-      { label: '談話室の暖炉の写真', alt: '談話室の暖炉', tone: 'kaki' },
     ],
   },
   cuisine: {
@@ -101,31 +100,31 @@ export const inn: InnConfig = {
     hero: [
       { label: 'Photo of the flower garden and the wooden pension', alt: 'The flower garden and Pension Fukinotou' },
       { label: 'Photo of Yatsugatake in autumn from Maruyachi Pond', alt: 'Yatsugatake in autumn seen from Maruyachi Pond' },
-      { label: 'Photo of breakfast in the dining room', alt: 'Breakfast in the dining room' },
+      { label: 'Photo of the lawn at Yatsugatake Nature Park', alt: 'Yatsugatake Nature Park, a 2-minute walk from the pension' },
     ],
     points: [
       {
         text: 'Warm hospitality',
-        description: 'A small pension run since 1981. We welcome just a few groups at a time and aim for warm hospitality that makes you want to stay with us again.',
+        description: 'We have welcomed guests at the foot of Yatsugatake since 1981. From tips on local sights and shops to care for families with small children, we aim for warm hospitality that makes you want to stay with us again.',
         photos: [
           { label: 'Photo of the entrance', alt: 'The entrance of Pension Fukinotou' },
-          { label: 'Photo of the lounge', alt: 'The lounge with picture books and manga' },
+          { label: 'Photo of the garden flowers', alt: 'Flowers along the path to the entrance' },
         ],
       },
       {
-        text: 'Breakfast in Hara, a highland vegetable region',
-        description: 'Hara Village is known for its highland vegetables, and plenty of local produce is on sale in summer. Our stays are basically with breakfast.',
+        text: 'Meals with Hara highland vegetables',
+        description: 'Hara Village is known for its highland vegetables and grows more celery in summer than anywhere else in Japan. We serve dishes that make the most of local vegetables, such as our breakfast omelette.',
         photos: [
           { label: 'Photo of the breakfast omelette', alt: 'An omelette for breakfast' },
           { label: 'Photo of Hara highland vegetables', alt: 'Highland vegetables from Hara' },
         ],
       },
       {
-        text: '2 minutes on foot to Yatsugatake Nature Park',
-        description: 'The pension stands on a gentle highland at the foot of Yatsugatake. Yatsugatake Nature Park is a 2-minute walk away, and Maruyachi Pond is easy to stroll to.',
+        text: 'A homey lounge with a fireplace',
+        description: 'Our wooden pension has a lounge with a fireplace, picture books, manga and a tea set. Even on chilly nights, you can relax by the fire as if you were at home.',
         photos: [
-          { label: 'Photo of Yatsugatake Nature Park', alt: 'Yatsugatake Nature Park' },
-          { label: 'Photo of Maruyachi Pond', alt: 'Maruyachi Pond' },
+          { label: 'Photo of the fireplace in the lounge', alt: 'The fireplace in the lounge' },
+          { label: 'Photo of the lounge with picture books and manga', alt: 'The lounge with picture books and manga' },
         ],
       },
     ],
@@ -142,7 +141,6 @@ export const inn: InnConfig = {
       ],
       photos: [
         { label: 'Photo of a guest room', alt: 'A guest room with beds' },
-        { label: 'Photo of the fireplace in the lounge', alt: 'The fireplace in the lounge' },
       ],
     },
     cuisine: {
