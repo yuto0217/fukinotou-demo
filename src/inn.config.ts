@@ -18,7 +18,7 @@ export const inn: InnConfig = {
   area: '八ヶ岳・原村',
   description: '八ヶ岳・原村のペンション「ペンション ふきのとう」。',
   intro: null,
-  catchcopy: ['八ヶ岳山麓、標高1,200〜1,300mの高原にある、', '木造りの小さなペンションです。'],
+  catchcopy: ['八ヶ岳山麓、標高1,200〜1,300mの高原にある', '木造りの小さなペンションです。'],
   theme: 'sora',
   tabs: [
     { to: '/rooms', label: '客室' },
@@ -44,7 +44,7 @@ export const inn: InnConfig = {
     },
     {
       text: '原村の高原野菜を使ったお料理',
-      description: '原村は高原野菜の産地で、夏はセロリの収穫量が日本一です。朝食のオムレツなど、地元で採れた野菜を生かしたお料理をお出ししています。',
+      description: '原村は高原野菜の産地で、夏はセロリの収穫量が日本一です。朝食では、地元で採れた野菜を生かしたお料理をお出ししています。',
       photos: [
         { label: '朝食のオムレツの写真', alt: '朝食のオムレツ', tone: 'wood' },
         { label: '原村の高原野菜の写真', alt: '原村の高原野菜', tone: 'moss' },
@@ -63,9 +63,9 @@ export const inn: InnConfig = {
   // お部屋はどの宿でも書く。お食事は食事を出す宿は書く。温泉は宿の強みのときだけ書き、そうでなければ null
   rooms: {
     title: 'お部屋',
-    lead: 'ツインとトリプルを中心にした、ベッドの洋室です。',
+    lead: '客室は4室ですべて洋室です。',
     features: [
-      { title: 'ベッドタイプ', text: 'ツイン・トリプル。4ベッドのお部屋もございます' },
+      { title: 'ベッドタイプ', text: 'ツインベッド・トリプルベッド・4ベッドのお部屋がございます' },
       { title: '定員', text: 'お部屋により1〜4名' },
       { title: '設備', text: null, items: ['Wi-Fi あり', 'タオルあり', '館内は全面禁煙', 'お客様用の冷蔵庫あり'] },
     ],
@@ -77,8 +77,8 @@ export const inn: InnConfig = {
     title: 'お料理',
     lead: 'お食事は食堂でお出しします。',
     features: [
-      { title: '朝食', text: null, items: ['内容：パンとオムレツなど'] },
-      { title: '夕食', text: null, items: ['原則として夕食はありません（ご相談ください）'] },
+      { title: '朝食', text: null, items: ['内容：原村で採れたおいしい高原野菜を使ったお料理'] },
+      { title: '夕食', text: null, items: ['原則としてご提供しておりません。必要であればご相談ください。'] },
     ],
     photos: [
       { label: '食堂の写真', alt: 'ふきのとうの食堂', tone: 'wood' },
@@ -113,7 +113,7 @@ export const inn: InnConfig = {
       },
       {
         text: 'Meals with Hara highland vegetables',
-        description: 'Hara Village is known for its highland vegetables and grows more celery in summer than anywhere else in Japan. We serve dishes that make the most of local vegetables, such as our breakfast omelette.',
+        description: 'Hara Village is known for its highland vegetables and grows more celery in summer than anywhere else in Japan. For breakfast, we serve dishes that make the most of locally grown vegetables.',
         photos: [
           { label: 'Photo of the breakfast omelette', alt: 'An omelette for breakfast' },
           { label: 'Photo of Hara highland vegetables', alt: 'Highland vegetables from Hara' },
@@ -133,9 +133,9 @@ export const inn: InnConfig = {
     bookingLabel: 'Check Availability',
     rooms: {
       title: 'Rooms',
-      lead: 'Western-style rooms with beds, mainly twins and triples.',
+      lead: 'We have 4 guest rooms, all Western-style.',
       features: [
-        { title: 'Beds', text: 'Twin and triple rooms. Some rooms have 4 beds' },
+        { title: 'Beds', text: 'Rooms with twin beds, triple beds or 4 beds' },
         { title: 'Capacity', text: '1 to 4 guests depending on the room' },
         { title: 'Facilities', text: null, items: ['Wi-Fi', 'Towels', 'Non-smoking throughout', 'Refrigerator for guests'] },
       ],
@@ -147,8 +147,8 @@ export const inn: InnConfig = {
       title: 'Cuisine',
       lead: 'Meals are served in the dining room.',
       features: [
-        { title: 'Breakfast', text: null, items: ['Menu: bread, omelette and more'] },
-        { title: 'Dinner', text: null, items: ['As a rule, no dinner (please ask us)'] },
+        { title: 'Breakfast', text: null, items: ['Menu: dishes made with delicious highland vegetables grown in Hara'] },
+        { title: 'Dinner', text: null, items: ['As a rule, dinner is not served. Please ask us if you need it.'] },
       ],
       photos: [{ label: 'Photo of the dining room', alt: 'The Fukinotou dining room' }],
     },
