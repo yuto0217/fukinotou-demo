@@ -14,15 +14,15 @@ export function SignLogo({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
       <img
         src={logo}
         alt={site.name}
-        width={2573}
-        height={943}
+        width={2604}
+        height={875}
         className="h-auto w-[15rem] drop-shadow-[0_3px_6px_rgb(0_0_0/0.45)] sm:w-[24rem]"
       />
     )
   }
   return (
     <span className="sign-board inline-flex items-center rounded-md px-3 py-1.5">
-      <img src={logo} alt={site.name} width={2573} height={943} className="h-[1.9rem] w-auto" />
+      <img src={logo} alt={site.name} width={2604} height={875} className="h-[1.9rem] w-auto" />
     </span>
   )
 }
