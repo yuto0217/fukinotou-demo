@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from 'react'
-import { Link } from 'react-router'
+import { useEffect, useLayoutEffect, type ReactNode } from 'react'
+import { Link, useLocation } from 'react-router'
 import { contents, creatorUrl, languages, pagePath, sitePages, type LangCode, type PageKind } from '../i18n'
 import { Header } from './Header'
 import { Heading, Icon, Reveal } from './ui'
@@ -25,6 +25,12 @@ export function SiteFrame({
   const t = contents[lang]
   const current = languages.find((l) => l.code === lang)!
   const showReserve = page !== 'reserve'
+
+  // ページを移ったら、一番上から表示する（#about のようにページ内の場所を指すときは除く）
+  const { pathname, hash } = useLocation()
+  useLayoutEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname, hash])
 
   // <html lang> をページの言語に合わせる（読み上げソフトや書体の切り替えに使う）
   useEffect(() => {

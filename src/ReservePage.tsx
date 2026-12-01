@@ -26,7 +26,7 @@ import {
 } from './booking/rules'
 import { usePlans } from './booking/useContent'
 import { SiteFrame } from './components/SiteFrame'
-import { Contours, Heading, Icon } from './components/ui'
+import { Heading, Icon } from './components/ui'
 import { contents, languages, pagePath, type LangCode } from './i18n'
 
 type Step = 1 | 2 | 3
@@ -211,7 +211,6 @@ export function ReservePage({ lang }: { lang: LangCode }) {
   return (
     <SiteFrame lang={lang} page="reserve" title={`${b.title}｜${t.innName}`} description={b.lead}>
       <section id="booking-top" className="relative isolate scroll-mt-24 overflow-hidden px-5 py-14 md:py-20">
-        <Contours />
         <div className="mx-auto max-w-6xl">
           <Heading as="h1" kicker="RESERVATION" title={b.title} lead={b.lead} />
           <p className="mx-auto mt-6 max-w-2xl rounded-sm border border-accent/60 bg-card px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground">

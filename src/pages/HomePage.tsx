@@ -5,7 +5,7 @@ import { formatYen } from '../booking/client'
 import { pick } from '../booking/content'
 import { usePlans } from '../booking/useContent'
 import { SiteFrame } from '../components/SiteFrame'
-import { Contours, Heading, Icon, Reveal } from '../components/ui'
+import { Heading, Icon, Reveal } from '../components/ui'
 import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
 import { NewsSection } from './NewsPage'
 
@@ -69,31 +69,19 @@ export function HomePage({ lang }: { lang: LangCode }) {
 
       {/* WELCOME：宿のコンセプト・土地の魅力・あゆみ（以前の「宿について」のページ）。写真を大きく見せる */}
       <section id="about" className="relative isolate scroll-mt-20 overflow-hidden px-5 pt-20 pb-16 md:pt-28 md:pb-24">
-        <Contours side="left" />
         <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <Heading kicker="WELCOME" title={t.home.introHeading} lead={t.home.introLead} />
-          </Reveal>
-
-          {/* コンセプト：大きな写真2枚を重ね、横に短い文章 */}
-          <Reveal className="mt-14 grid items-center gap-12 md:mt-20 md:grid-cols-12 md:gap-10">
-            <div className="relative -mx-5 pb-10 md:col-span-7 md:mx-0 md:-ml-10 md:pb-16 lg:-ml-20">
+          {/* WELCOME：大きな写真1枚と、短い紹介文 */}
+          <Reveal className="grid items-center gap-10 md:grid-cols-12 md:gap-10">
+            <div className="-mx-5 md:col-span-7 md:mx-0 md:-ml-10 lg:-ml-20">
               <img
                 src={P.lounge}
                 alt=""
                 loading="lazy"
-                className="aspect-[4/3] w-full rounded-sm object-cover shadow-xl md:aspect-[5/4]"
-              />
-              <img
-                src={P.entrance}
-                alt=""
-                loading="lazy"
-                className="absolute right-5 bottom-0 w-2/5 rounded-sm border-4 border-background object-cover shadow-xl aspect-square md:-right-6"
+                className="aspect-[4/3] w-full rounded-sm object-cover md:aspect-[5/4]"
               />
             </div>
             <div className="md:col-span-5">
-              <p className="kicker">CONCEPT</p>
-              <h3 className="mt-3 font-serif text-2xl leading-relaxed md:text-3xl">{a.concept.heading}</h3>
+              <Heading kicker="WELCOME" title={t.home.introHeading} align="left" />
               <div className="mt-6 space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
                 {a.concept.body.map((p) => (
                   <p key={p}>{p}</p>
@@ -131,18 +119,16 @@ export function HomePage({ lang }: { lang: LangCode }) {
         </div>
       </section>
 
-      {/* 宿のあゆみ：写真を背景に、年表を横に並べる */}
-      <section className="on-dark relative isolate overflow-hidden px-5 py-28 text-ink-foreground md:py-40">
-        <img src={P.stars} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-ink/75" />
+      {/* 宿のあゆみ：白い背景に年表を並べる */}
+      <section className="border-t px-5 py-20 md:py-28">
         <Reveal className="mx-auto max-w-6xl">
           <p className="kicker text-center">HISTORY</p>
           <h3 className="mt-3 text-center font-serif text-2xl md:text-3xl">{a.history.heading}</h3>
           <ol className="mx-auto mt-12 grid max-w-3xl gap-8 sm:grid-cols-2 md:gap-10">
             {a.history.items.map((item) => (
-              <li key={item.year} className="border-l border-ink-foreground/40 pl-5">
-                <p className="font-display text-3xl">{item.year}</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-foreground/90">{item.text}</p>
+              <li key={item.year} className="border-l-2 border-primary/40 pl-5">
+                <p className="font-serif text-2xl text-primary">{item.year}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
               </li>
             ))}
           </ol>
@@ -151,8 +137,6 @@ export function HomePage({ lang }: { lang: LangCode }) {
 
       {/* 各ページへの入口 */}
       <section className="relative isolate overflow-hidden px-5 py-20 md:py-28">
-        <Contours />
-        <Contours side="left" />
         <div className="mx-auto max-w-6xl">
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((card, i) => (
@@ -184,13 +168,9 @@ export function HomePage({ lang }: { lang: LangCode }) {
         </div>
       </section>
 
-      {/* 画面いっぱいの写真（木造りの建物と庭の草花）。文章は置かず、景色だけを大きく見せる */}
-      <section aria-hidden="true" className="relative isolate h-[62svh] overflow-hidden md:h-[80svh]">
-        <img src={P.hero} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
-      </section>
 
       {/* 宿泊プラン（管理画面で更新した内容） */}
-      <section className="px-5 py-20 md:py-28">
+      <section className="border-t px-5 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <Heading kicker="PLANS" title={t.pages.plans.title} lead={t.pages.plans.lead} />

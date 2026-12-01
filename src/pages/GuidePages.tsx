@@ -215,7 +215,7 @@ export function GuidePageView({ lang }: { lang: LangCode }) {
           {g.faq.items.map((item) => (
             <details key={item.q} className="group rounded-sm border bg-card">
               <summary className="flex cursor-pointer list-none items-start gap-3 p-5 font-medium [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className="font-display text-primary">
+                <span aria-hidden="true" className="font-serif text-primary">
                   Q.
                 </span>
                 <span className="flex-1 leading-relaxed">{item.q}</span>

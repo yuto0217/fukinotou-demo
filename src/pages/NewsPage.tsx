@@ -5,7 +5,7 @@ import { formatDate } from '../booking/client'
 import { pick, type News } from '../booking/content'
 import { useNews } from '../booking/useContent'
 import { PageHeader, SiteFrame } from '../components/SiteFrame'
-import { Contours, Heading, Icon, Reveal } from '../components/ui'
+import { Heading, Icon, Reveal } from '../components/ui'
 import { contents, languages, pagePath, type LangCode } from '../i18n'
 
 const localeOf = (lang: LangCode) => languages.find((l) => l.code === lang)!.htmlLang
@@ -82,7 +82,6 @@ export function NewsPage({ lang }: { lang: LangCode }) {
         position="70% center"
       />
       <section className="relative isolate overflow-hidden px-5 py-14 md:py-20">
-        <Contours />
         <div className="mx-auto max-w-3xl">
           {error && (
             <p role="alert" className="mt-10 rounded-sm border border-danger/40 bg-card p-4 text-sm text-danger">

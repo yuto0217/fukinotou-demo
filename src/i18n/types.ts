@@ -45,13 +45,12 @@ export interface Content {
     title: string[]
     lead: string
     introHeading: string
-    introLead: string
     /** 各ページへの入口のカードの説明 */
     cards: Partial<Record<SitePage, string>>
   }
   /** トップページの WELCOME（宿のコンセプト・あゆみ・土地の魅力） */
   about: {
-    concept: { heading: string; body: string[] }
+    concept: { body: string[] }
     history: { heading: string; items: { year: string; text: string }[] }
     local: { heading: string; lead: string; items: { title: string; text: string }[] }
   }

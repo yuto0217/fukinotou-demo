@@ -130,26 +130,3 @@ export function Icon({ name, className = 'size-5', ...props }: { name: IconName 
     </svg>
   )
 }
-
-/** 白い背景に入れる、山の等高線のような薄い曲線の飾り */
-export function Contours({ side = 'right' }: { side?: 'left' | 'right' }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 400 400"
-      className={`pointer-events-none absolute -z-10 size-[26rem] text-primary opacity-[0.09] md:size-[36rem] ${
-        side === 'right' ? '-top-24 -right-40' : '-bottom-24 -left-40 -scale-x-100'
-      }`}
-    >
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <path
-          key={i}
-          d={`M${-20 + i * 12} 400 C ${60 + i * 10} ${260 - i * 22}, ${140 + i * 6} ${120 - i * 14}, 420 ${60 + i * 26}`}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-        />
-      ))}
-    </svg>
-  )
-}

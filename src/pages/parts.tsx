@@ -1,8 +1,8 @@
 /** 宿の各ページで共通に使う小さな部品 */
 import type { ReactNode } from 'react'
-import { Contours, Heading, Reveal } from '../components/ui'
+import { Heading, Reveal } from '../components/ui'
 
-/** ページの中のひとまとまり。tone='tint' は白い背景に薄い曲線の飾りを入れて、区切りを分かりやすくする */
+/** ページの中のひとまとまり。tone='tint' は上に区切りの線を入れる */
 export function Block({
   kicker,
   title,
@@ -19,8 +19,7 @@ export function Block({
   children: ReactNode
 }) {
   return (
-    <section className="relative isolate overflow-hidden px-5 py-16 md:py-24">
-      {tone === 'tint' && <Contours />}
+    <section className={`relative isolate overflow-hidden px-5 py-16 md:py-24 ${tone === 'tint' ? 'border-t' : ''}`}>
       <div className={`mx-auto ${narrow ? 'max-w-3xl' : 'max-w-6xl'}`}>
         {kicker && title && (
           <Reveal>

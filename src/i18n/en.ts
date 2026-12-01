@@ -63,8 +63,6 @@ export const en: Content = {
     title: ['At the foot of Yatsugatake,', 'a small wooden inn.'],
     lead: 'A pension in the Hara Village pension village, on a gently sloping plateau 1,200–1,300 m up at the foot of the Yatsugatake Mountains.',
     introHeading: 'A homely place to relax',
-    introLead:
-      'Fukinotou is a small inn built of square cedar logs. Our lounge has picture books, manga and a tea set, so you can relax just as you would at home.',
     cards: {
       rooms: 'Western-style rooms with twin, triple and four beds',
       cuisine: 'Breakfast with local highland vegetables',
@@ -76,10 +74,9 @@ export const en: Content = {
   },
   about: {
     concept: {
-      heading: 'Warm hospitality',
       body: [
-        'Fukinotou is a small pension that has been welcoming guests in Hara Village, at the foot of Yatsugatake, since 1981. We take only a few groups at a time and are happy to recommend nearby sights and restaurants.',
-        'Families with children are very welcome. We hope to make your stay one you will want to come back to.',
+        'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. Our lounge has picture books, manga and a tea set, so you can relax just as you would at home.',
+        'We hope to make your stay one you will want to come back to.',
       ],
     },
     history: {
