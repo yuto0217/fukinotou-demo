@@ -122,7 +122,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
       </section>
 
       {/* 宿のあゆみ：白い背景に年表を並べる */}
-      <section className="border-t px-5 py-20 md:py-28">
+      <section className="px-5 py-20 md:py-28">
         <Reveal className="mx-auto max-w-6xl">
           <p className="kicker text-center">HISTORY</p>
           <h3 className="mt-3 text-center font-serif text-2xl md:text-3xl">{a.history.heading}</h3>
@@ -172,7 +172,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
 
 
       {/* 宿泊プラン（管理画面で更新した内容） */}
-      <section className="border-t px-5 py-20 md:py-28">
+      <section className="px-5 py-20 md:py-28">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <Heading kicker="PLANS" title={t.pages.plans.title} lead={t.pages.plans.lead} />

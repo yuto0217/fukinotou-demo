@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react'
 import { Heading, Reveal } from '../components/ui'
 
-/** ページの中のひとまとまり。tone='tint' は上に区切りの線を入れる */
+/** ページの中のひとまとまり。tone は以前の名残（今はどちらも同じ見た目） */
 export function Block({
   kicker,
   title,
@@ -19,7 +19,7 @@ export function Block({
   children: ReactNode
 }) {
   return (
-    <section className={`relative isolate overflow-hidden px-5 py-16 md:py-24 ${tone === 'tint' ? 'border-t' : ''}`}>
+    <section className={`relative isolate overflow-hidden px-5 py-16 md:py-24`}>
       <div className={`mx-auto ${narrow ? 'max-w-3xl' : 'max-w-6xl'}`}>
         {kicker && title && (
           <Reveal>
