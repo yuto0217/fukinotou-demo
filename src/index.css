@@ -5,17 +5,17 @@
   --font-serif: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 
-  /* 白を基調に、ふきのとうの若草色に近い森の緑と、木の色の差し色。色は OKLCH で指定する */
-  --color-background: oklch(1 0 0);
+  /* 自然の感じ：生成り色（ごく薄い木綿の色）を基調に、ふきのとうの若草色に近い森の緑と、木の色の差し色。色は OKLCH で指定する */
+  --color-background: oklch(0.982 0.012 88);
   --color-foreground: oklch(0.27 0.02 110);
-  --color-card: oklch(1 0 0);
-  --color-primary: oklch(0.42 0.08 138);
+  --color-card: oklch(0.995 0.006 88);
+  --color-primary: oklch(0.43 0.075 135);
   --color-primary-foreground: oklch(0.98 0.006 85);
   /* ボタンを指したときなどの、ごく薄い色（セクションの背景には使わない） */
-  --color-secondary: oklch(0.965 0.015 120);
+  --color-secondary: oklch(0.95 0.025 115);
   --color-muted-foreground: oklch(0.47 0.02 110);
   --color-gold: oklch(0.66 0.1 65);
-  --color-border: oklch(0.88 0.015 85);
+  --color-border: oklch(0.87 0.025 80);
   --color-ring: var(--color-gold);
   /* エラー・キャンセル・休館日の表示、カレンダーの日曜日 */
   --color-danger: oklch(0.5 0.17 27);
@@ -75,9 +75,9 @@
   }
 }
 
-/* 写真の下側を斜めに切る（カードの写真） */
+/* 写真の下側を、丘の稜線のようなゆるい曲線で切る（カードの写真。自然の感じにするため、斜めの直線から変えた） */
 .cut-slant {
-  clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+  clip-path: ellipse(140% 100% at 40% 0%);
 }
 
 /* スクロールでふわっと表示 */

@@ -29,17 +29,17 @@ export function Header({ lang, t, page }: { lang: LangCode; t: Content; page: Pa
   }, [menuOpen])
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `py-2 transition-colors hover:text-primary ${isActive ? 'font-bold text-primary' : ''}`
+    `py-2 whitespace-nowrap transition-colors hover:text-primary ${isActive ? 'font-bold text-primary' : ''}`
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:h-20 md:px-8">
         <Link to={pagePath(lang)} className="flex shrink-0 items-baseline gap-2" onClick={close}>
           <span className="font-serif text-base font-bold tracking-[0.08em] sm:text-lg md:text-xl md:tracking-[0.15em]">{t.innName}</span>
-          <span className="hidden text-[10px] tracking-[0.35em] text-muted-foreground sm:inline">HARA, YATSUGATAKE</span>
+          <span className="hidden text-[10px] tracking-[0.35em] whitespace-nowrap text-muted-foreground sm:inline xl:hidden 2xl:inline">HARA, YATSUGATAKE</span>
         </Link>
 
-        <nav aria-label={t.ui.menu} className="hidden items-center gap-5 text-sm xl:flex">
+        <nav aria-label={t.ui.menu} className="hidden items-center gap-4 text-sm xl:flex">
           {mainPages.map((p) => (
             <NavLink key={p} to={pagePath(lang, p)} className={navClass}>
               {t.nav[p]}
@@ -51,7 +51,7 @@ export function Header({ lang, t, page }: { lang: LangCode; t: Content; page: Pa
           <LanguageSwitcher lang={lang} page={page} label={t.ui.language} />
           <Link
             to={pagePath(lang, 'reserve')}
-            className="hidden h-10 items-center gap-1.5 rounded-sm bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:brightness-110 md:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-sm bg-primary px-4 text-sm whitespace-nowrap font-medium text-primary-foreground transition hover:brightness-110 md:inline-flex"
           >
             <Icon name="calendar" className="size-4" />
             {t.ui.reserveCta}
@@ -65,7 +65,7 @@ export function Header({ lang, t, page }: { lang: LangCode; t: Content; page: Pa
             onClick={() => setMenuOpen((v) => !v)}
           >
             <Icon name={menuOpen ? 'close' : 'menu'} />
-            <span className="hidden sm:inline">{t.ui.menu}</span>
+            <span className="hidden whitespace-nowrap sm:inline">{t.ui.menu}</span>
           </button>
         </div>
       </div>

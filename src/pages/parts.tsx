@@ -71,17 +71,20 @@ export function MediaRow({
 }) {
   return (
     <Reveal>
-      <div className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
+      {/* 写真を大きく：スマホでは画面の端まで、広い画面では横幅の 7/12 で、画面の端に寄せる */}
+      <div className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
         <img
           src={image}
           alt=""
           loading="lazy"
-          className={`aspect-[4/3] w-full object-cover shadow-lg ${
-            reverse ? 'rounded-[0.25rem_4rem_0.25rem_4rem] md:order-2' : 'rounded-[4rem_0.25rem_4rem_0.25rem]'
+          className={`-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover shadow-lg md:col-span-7 md:mx-0 md:aspect-[5/4] md:w-full ${
+            reverse
+              ? 'rounded-l-[5rem] md:order-2 md:-mr-10 md:w-[calc(100%+2.5rem)] lg:-mr-20 lg:w-[calc(100%+5rem)]'
+              : 'rounded-r-[5rem] md:-ml-10 md:w-[calc(100%+2.5rem)] lg:-ml-20 lg:w-[calc(100%+5rem)]'
           }`}
           style={{ objectPosition: position }}
         />
-        <div>{children}</div>
+        <div className="md:col-span-5">{children}</div>
       </div>
     </Reveal>
   )
@@ -102,7 +105,7 @@ export function PhotoCard({ image, children }: { image?: string; children: React
           loading="lazy"
           width={1200}
           height={800}
-          className="cut-slant aspect-[3/2] w-full object-cover"
+          className="cut-slant aspect-[4/3] w-full object-cover"
         />
       )}
       <div className="flex flex-1 flex-col p-6">{children}</div>

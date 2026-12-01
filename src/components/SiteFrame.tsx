@@ -128,7 +128,7 @@ export function PageHeader({
   position?: string
 }) {
   return (
-    <section className="relative isolate flex min-h-[44svh] items-end overflow-hidden md:min-h-[52svh]">
+    <section className="relative isolate flex min-h-[68svh] items-end overflow-hidden md:min-h-[78svh]">
       <img
         src={image}
         alt=""

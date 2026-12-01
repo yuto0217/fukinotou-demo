@@ -41,7 +41,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
   return (
     <SiteFrame lang={lang} page="home" title={t.meta.title} description={t.meta.description}>
       {/* 大きな写真（ゆっくり寄っていく動き） */}
-      <section className="relative isolate flex min-h-[calc(100svh-12.5rem)] flex-col md:min-h-[calc(100svh-6rem)] justify-end overflow-hidden">
+      <section className="relative isolate flex min-h-[calc(100svh-7rem)] flex-col justify-end overflow-hidden md:min-h-[calc(100svh-6rem)]">
         <img
           src={P.hero}
           alt=""
@@ -54,8 +54,8 @@ export function HomePage({ lang }: { lang: LangCode }) {
         <div className="mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
           <p className="kicker">PENSION FUKINOTOU</p>
           <h1
-            className={`vertical-ja mt-4 font-serif text-[2rem] leading-snug font-medium tracking-[0.12em] md:text-5xl md:leading-[1.6] ${
-              lang === 'ja' ? 'md:h-[27rem]' : ''
+            className={`vertical-ja mt-4 font-serif text-[2.1rem] leading-snug font-medium tracking-[0.12em] md:text-5xl md:leading-[1.6] ${
+              lang === 'ja' ? 'md:h-[32rem]' : ''
             }`}
           >
             {t.home.title.map((line) => (
@@ -82,18 +82,18 @@ export function HomePage({ lang }: { lang: LangCode }) {
 
           {/* コンセプト：大きな写真2枚を重ね、横に短い文章 */}
           <Reveal className="mt-14 grid items-center gap-12 md:mt-20 md:grid-cols-12 md:gap-10">
-            <div className="relative pb-10 md:col-span-7 md:pb-16">
+            <div className="relative -mx-5 pb-10 md:col-span-7 md:mx-0 md:-ml-10 md:pb-16 lg:-ml-20">
               <img
                 src={P.lounge}
                 alt=""
                 loading="lazy"
-                className="aspect-[4/3] w-full rounded-[5rem_0.25rem_5rem_0.25rem] object-cover shadow-xl"
+                className="aspect-[4/3] w-full rounded-r-[5rem] object-cover shadow-xl md:aspect-[5/4]"
               />
               <img
                 src={P.entrance}
                 alt=""
                 loading="lazy"
-                className="absolute right-0 bottom-0 w-2/5 rounded-[0.25rem_2.5rem_0.25rem_2.5rem] border-4 border-background object-cover shadow-xl md:-right-6"
+                className="absolute right-5 bottom-0 w-2/5 rounded-full border-4 border-background object-cover shadow-xl aspect-square md:-right-6"
               />
             </div>
             <div className="md:col-span-5">
@@ -121,8 +121,8 @@ export function HomePage({ lang }: { lang: LangCode }) {
               <li key={item.title} className={i === 1 ? 'md:translate-y-10' : ''}>
                 <Reveal>
                   <div
-                    className={`relative aspect-[4/3] overflow-hidden shadow-lg md:aspect-[4/5] ${
-                      i % 2 === 0 ? 'rounded-[3rem_0.25rem_3rem_0.25rem]' : 'rounded-[0.25rem_3rem_0.25rem_3rem]'
+                    className={`relative aspect-[4/5] overflow-hidden shadow-lg ${
+                      i % 2 === 0 ? 'rounded-[3rem_3rem_3rem_0.5rem]' : 'rounded-[3rem_3rem_0.5rem_3rem]'
                     }`}
                   >
                     <img src={localPhotos[i % 3]} alt="" loading="lazy" className="size-full object-cover" />
@@ -169,8 +169,8 @@ export function HomePage({ lang }: { lang: LangCode }) {
               <li key={card.page} className={i % 3 === 1 ? 'lg:translate-y-8' : ''}>
                 <Link
                   to={pagePath(lang, card.page)}
-                  className={`group relative block aspect-[4/3] overflow-hidden shadow-md ${
-                    i % 2 === 0 ? 'rounded-[3rem_0.25rem_3rem_0.25rem]' : 'rounded-[0.25rem_3rem_0.25rem_3rem]'
+                  className={`group relative block aspect-[4/5] overflow-hidden shadow-md sm:aspect-[4/3] lg:aspect-[4/5] ${
+                    i % 2 === 0 ? 'rounded-[3rem_3rem_3rem_0.5rem]' : 'rounded-[3rem_3rem_0.5rem_3rem]'
                   }`}
                 >
                   <img
@@ -194,6 +194,13 @@ export function HomePage({ lang }: { lang: LangCode }) {
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* 画面いっぱいの写真（木造りの建物と庭の草花）。文章は置かず、景色だけを大きく見せる */}
+      <section aria-hidden="true" className="relative isolate h-[62svh] overflow-hidden md:h-[80svh]">
+        <img src={P.hero} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
+        <Wave place="top" />
+        <Wave />
       </section>
 
       {/* 宿泊プラン（管理画面で更新した内容） */}
