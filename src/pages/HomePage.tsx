@@ -70,8 +70,11 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* WELCOME：宿のコンセプト・土地の魅力・あゆみ（以前の「宿について」のページ）。写真を大きく見せる */}
       <section id="about" className="relative isolate scroll-mt-20 overflow-hidden px-5 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-6xl">
-          {/* WELCOME：大きな写真1枚と、短い紹介文 */}
-          <Reveal className="grid items-center gap-10 md:grid-cols-12 md:gap-10">
+          {/* WELCOME：見出しを先に、その下に大きな写真1枚と短い紹介文 */}
+          <Reveal>
+            <Heading kicker="WELCOME" title={t.home.introHeading} />
+          </Reveal>
+          <Reveal className="mt-12 grid items-center gap-10 md:mt-16 md:grid-cols-12 md:gap-10">
             <div className="-mx-5 md:col-span-7 md:mx-0 md:-ml-10 lg:-ml-20">
               <img
                 src={P.lounge}
@@ -81,8 +84,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
               />
             </div>
             <div className="md:col-span-5">
-              <Heading kicker="WELCOME" title={t.home.introHeading} align="left" />
-              <div className="mt-6 space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
+              <div className="space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
                 {a.concept.body.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
