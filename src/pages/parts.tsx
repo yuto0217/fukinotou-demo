@@ -7,7 +7,6 @@ export function Block({
   kicker,
   title,
   lead,
-  tone = 'plain',
   narrow = false,
   children,
 }: {
