@@ -79,8 +79,8 @@ export function MediaRow({
           loading="lazy"
           className={`-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover shadow-lg md:col-span-7 md:mx-0 md:aspect-[5/4] md:w-full ${
             reverse
-              ? 'rounded-l-[5rem] md:order-2 md:-mr-10 md:w-[calc(100%+2.5rem)] lg:-mr-20 lg:w-[calc(100%+5rem)]'
-              : 'rounded-r-[5rem] md:-ml-10 md:w-[calc(100%+2.5rem)] lg:-ml-20 lg:w-[calc(100%+5rem)]'
+              ? 'rounded-sm md:order-2 md:-mr-10 md:w-[calc(100%+2.5rem)] lg:-mr-20 lg:w-[calc(100%+5rem)]'
+              : 'rounded-sm md:-ml-10 md:w-[calc(100%+2.5rem)] lg:-ml-20 lg:w-[calc(100%+5rem)]'
           }`}
           style={{ objectPosition: position }}
         />
@@ -94,8 +94,8 @@ export function MediaRow({
 export function PhotoCard({ image, children }: { image?: string; children: ReactNode }) {
   return (
     <article
-      className={`flex h-full flex-col overflow-hidden rounded-tr-[2.5rem] rounded-bl-[2.5rem] bg-card shadow-md ${
-        image ? '' : 'border-t-2 border-gold'
+      className={`flex h-full flex-col overflow-hidden rounded-sm bg-card shadow-md ${
+        image ? '' : 'border-t-2 border-primary'
       }`}
     >
       {image && (
@@ -105,7 +105,7 @@ export function PhotoCard({ image, children }: { image?: string; children: React
           loading="lazy"
           width={1200}
           height={800}
-          className="cut-slant aspect-[4/3] w-full object-cover"
+          className="aspect-[4/3] w-full object-cover"
         />
       )}
       <div className="flex flex-1 flex-col p-6">{children}</div>

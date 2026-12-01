@@ -45,10 +45,10 @@ export function Heading({
 }) {
   const center = align === 'center'
   return (
-    <div className={center ? 'text-center' : ''}>
+    <div className={`${center ? 'text-center' : ''} ${tone === 'dark' ? 'on-dark' : ''}`}>
       <p className="kicker">{kicker}</p>
       <Tag className="mt-3 font-serif text-2xl leading-relaxed font-medium md:text-3xl">{title}</Tag>
-      <WaveLine className={`mt-5 ${center ? 'mx-auto' : ''}`} />
+      <span aria-hidden="true" className={`heading-rule mt-5 block h-px w-12 bg-current ${center ? 'mx-auto' : ''}`} />
       {lead && (
         <p
           className={`mt-6 max-w-2xl text-sm leading-loose md:text-base ${center ? 'mx-auto' : ''} ${
@@ -127,57 +127,6 @@ export function Icon({ name, className = 'size-5', ...props }: { name: IconName 
       {...props}
     >
       {iconPaths[name]}
-    </svg>
-  )
-}
-
-/** 見出しの下の、金色の小さな波線 */
-export function WaveLine({ className = '' }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 64 10" className={`block h-2.5 w-16 text-gold ${className}`}>
-      <path
-        d="M1 5 C 9 -1, 15 11, 22 5 S 35 -1, 43 5 S 56 11, 63 5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
-
-/**
- * セクションの境目の曲線・斜め線。親は relative にする
- *   fill：はみ出す側（隣のセクション）の色。place：上下どちらに置くか
- */
-export function Wave({
-  fill = 'var(--color-background)',
-  place = 'bottom',
-  shape = 'wave',
-}: {
-  fill?: string
-  place?: 'top' | 'bottom'
-  shape?: 'wave' | 'slant'
-}) {
-  const paths =
-    shape === 'wave'
-      ? [
-          'M0 50 C 260 100, 520 0, 800 40 S 1240 90, 1440 30 V100 H0 Z',
-          'M0 70 C 300 20, 560 110, 880 60 S 1280 40, 1440 70 V100 H0 Z',
-        ]
-      : // 自然の感じにするため、斜めの直線ではなく、なだらかな丘の稜線にしている
-        ['M0 100 C 420 30, 900 0, 1440 25 V100 H0 Z', 'M0 100 C 520 60, 1000 45, 1440 60 V100 H0 Z']
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 1440 100"
-      preserveAspectRatio="none"
-      className={`pointer-events-none absolute inset-x-0 z-10 block h-10 w-full md:h-20 ${
-        place === 'top' ? '-top-px -scale-y-100' : '-bottom-px'
-      }`}
-      style={{ fill }}
-    >
-      <path d={paths[0]} opacity="0.45" />
-      <path d={paths[1]} />
     </svg>
   )
 }

@@ -53,7 +53,7 @@ export function Calendar({
         <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
           {(['available', 'few', 'full', 'closed'] as const).map((m) => (
             <li key={m}>
-              <span className={m === 'few' ? 'text-gold' : ''}>{markSymbol[m]}</span> {t.legend[m]}
+              <span className={m === 'few' ? 'text-accent' : ''}>{markSymbol[m]}</span> {t.legend[m]}
             </li>
           ))}
         </ul>
@@ -155,7 +155,7 @@ function MonthGrid({
               <span>{Number(date.slice(8))}</span>
               <span
                 aria-hidden="true"
-                className={`text-[10px] leading-none ${isEdge ? '' : mark === 'few' ? 'text-gold' : mark === 'available' ? 'text-primary' : ''}`}
+                className={`text-[10px] leading-none ${isEdge ? '' : mark === 'few' ? 'text-accent' : mark === 'available' ? 'text-primary' : ''}`}
               >
                 {markSymbol[mark]}
               </span>

@@ -51,7 +51,7 @@ export function Header({ lang, t, page }: { lang: LangCode; t: Content; page: Pa
           <LanguageSwitcher lang={lang} page={page} label={t.ui.language} />
           <Link
             to={pagePath(lang, 'reserve')}
-            className="hidden h-10 items-center gap-1.5 rounded-sm bg-primary px-4 text-sm whitespace-nowrap font-medium text-primary-foreground transition hover:brightness-110 md:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-full bg-accent px-5 text-sm whitespace-nowrap font-medium text-accent-foreground transition hover:brightness-110 md:inline-flex"
           >
             <Icon name="calendar" className="size-4" />
             {t.ui.reserveCta}
@@ -117,7 +117,7 @@ export function Header({ lang, t, page }: { lang: LangCode; t: Content; page: Pa
                       }
                     >
                       {t.nav[p]}
-                      <Icon name="arrowRight" className="size-4 text-gold" />
+                      <Icon name="arrowRight" className="size-4 text-primary" />
                     </NavLink>
                   </li>
                 ))}
@@ -125,7 +125,7 @@ export function Header({ lang, t, page }: { lang: LangCode; t: Content; page: Pa
               <Link
                 to={pagePath(lang, 'reserve')}
                 onClick={close}
-                className="mt-8 flex h-14 items-center justify-center gap-2 rounded-sm bg-primary text-base font-bold text-primary-foreground"
+                className="mt-8 flex h-14 items-center justify-center gap-2 rounded-full bg-accent text-accent-foreground text-base font-bold"
               >
                 <Icon name="calendar" className="size-5" />
                 {t.ui.reserveCta}
@@ -190,7 +190,7 @@ function LanguageSwitcher({ lang, page, label }: { lang: LangCode; page: PageKin
                 }`}
               >
                 {l.label}
-                {l.code === lang && <Icon name="check" className="size-4 text-gold" />}
+                {l.code === lang && <Icon name="check" className="size-4 text-primary" />}
               </Link>
             </li>
           ))}

@@ -214,7 +214,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
         <Contours />
         <div className="mx-auto max-w-6xl">
           <Heading as="h1" kicker="RESERVATION" title={b.title} lead={b.lead} />
-          <p className="mx-auto mt-6 max-w-2xl rounded-sm border border-gold/60 bg-card px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-2xl rounded-sm border border-accent/60 bg-card px-4 py-3 text-center text-xs leading-relaxed text-muted-foreground">
             {b.demoNote}
           </p>
 
@@ -250,7 +250,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
 
               {step === 1 && (
                 <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-                  <div className="rounded-tr-[2rem] rounded-bl-[2rem] border bg-card p-5 shadow-md md:p-8">
+                  <div className="rounded-sm border bg-card p-5 shadow-md md:p-8">
                     <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_10rem]">
                       <Field label={b.plan} htmlFor="plan">
                         <select
@@ -312,7 +312,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
                     )}
                   </div>
 
-                  <aside className="h-fit rounded-tr-[2rem] rounded-bl-[2rem] border bg-card p-5 shadow-md md:p-6 lg:sticky lg:top-28">
+                  <aside className="h-fit rounded-sm border bg-card p-5 shadow-md md:p-6 lg:sticky lg:top-28">
                     {summary}
                     {totalBox}
                     {loaded && checkIn && checkOut && !datesAvailable && (
@@ -342,7 +342,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
                     e.preventDefault()
                     goStep(3)
                   }}
-                  className="mx-auto mt-10 max-w-2xl space-y-6 rounded-tr-[2rem] rounded-bl-[2rem] border bg-card p-5 shadow-md md:p-8"
+                  className="mx-auto mt-10 max-w-2xl space-y-6 rounded-sm border bg-card p-5 shadow-md md:p-8"
                 >
                   <Field label={b.form.name} htmlFor="name" required={b.required}>
                     <input
@@ -431,7 +431,7 @@ export function ReservePage({ lang }: { lang: LangCode }) {
               )}
 
               {step === 3 && (
-                <div className="mx-auto mt-10 max-w-2xl rounded-tr-[2rem] rounded-bl-[2rem] border bg-card p-5 shadow-md md:p-8">
+                <div className="mx-auto mt-10 max-w-2xl rounded-sm border bg-card p-5 shadow-md md:p-8">
                   <h3 className="font-serif text-xl">{b.confirmTitle}</h3>
                   <div className="mt-6">{summary}</div>
                   <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-t pt-5 text-sm">
@@ -481,7 +481,7 @@ function Done({ result, lang, planName }: { result: BookingResult; lang: LangCod
   return (
     <div
       role="status"
-      className="mx-auto mt-10 max-w-2xl rounded-tr-[2rem] rounded-bl-[2rem] border bg-card p-6 text-center shadow-md md:p-10"
+      className="mx-auto mt-10 max-w-2xl rounded-sm border bg-card p-6 text-center shadow-md md:p-10"
     >
       <p className="font-serif text-2xl text-primary">{b.done.title}</p>
       <p className="mt-6 text-sm text-muted-foreground">{b.done.number}</p>
@@ -533,6 +533,6 @@ function Field({
 const inputClass =
   'w-full rounded-sm border bg-card px-3 py-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/30'
 const primaryButton =
-  'mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40'
+  'mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-accent-foreground transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40'
 const secondaryButton =
   'inline-flex h-12 items-center justify-center rounded-sm border bg-card px-6 text-sm transition hover:bg-secondary'

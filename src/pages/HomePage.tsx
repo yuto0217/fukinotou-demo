@@ -5,7 +5,7 @@ import { formatYen } from '../booking/client'
 import { pick } from '../booking/content'
 import { usePlans } from '../booking/useContent'
 import { SiteFrame } from '../components/SiteFrame'
-import { Contours, Heading, Icon, Reveal, Wave, WaveLine } from '../components/ui'
+import { Contours, Heading, Icon, Reveal } from '../components/ui'
 import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
 import { NewsSection } from './NewsPage'
 
@@ -51,13 +51,9 @@ export function HomePage({ lang }: { lang: LangCode }) {
           className="slow-zoom absolute inset-0 -z-10 size-full object-cover object-[70%_center]"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-ink/20 md:bg-linear-to-r md:from-ink/80 md:via-ink/30 md:to-transparent" />
-        <div className="mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
+        <div className="on-dark mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
           <p className="kicker">PENSION FUKINOTOU</p>
-          <h1
-            className={`vertical-ja mt-4 font-serif text-[2.1rem] leading-snug font-medium tracking-[0.12em] md:text-5xl md:leading-[1.6] ${
-              lang === 'ja' ? 'md:h-[32rem]' : ''
-            }`}
-          >
+          <h1 className="mt-4 font-serif text-[2.1rem] leading-snug font-medium tracking-[0.12em] md:text-6xl md:leading-[1.45]">
             {t.home.title.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -66,7 +62,6 @@ export function HomePage({ lang }: { lang: LangCode }) {
           </h1>
           <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:text-base">{t.home.lead}</p>
         </div>
-        <Wave shape="slant" />
       </section>
 
       {/* お知らせ（管理画面で更新。1件もなければ出さない）。宿の紹介より先に見せる */}
@@ -87,19 +82,18 @@ export function HomePage({ lang }: { lang: LangCode }) {
                 src={P.lounge}
                 alt=""
                 loading="lazy"
-                className="aspect-[4/3] w-full rounded-r-[5rem] object-cover shadow-xl md:aspect-[5/4]"
+                className="aspect-[4/3] w-full rounded-sm object-cover shadow-xl md:aspect-[5/4]"
               />
               <img
                 src={P.entrance}
                 alt=""
                 loading="lazy"
-                className="absolute right-5 bottom-0 w-2/5 rounded-full border-4 border-background object-cover shadow-xl aspect-square md:-right-6"
+                className="absolute right-5 bottom-0 w-2/5 rounded-sm border-4 border-background object-cover shadow-xl aspect-square md:-right-6"
               />
             </div>
             <div className="md:col-span-5">
               <p className="kicker">CONCEPT</p>
               <h3 className="mt-3 font-serif text-2xl leading-relaxed md:text-3xl">{a.concept.heading}</h3>
-              <WaveLine className="mt-5" />
               <div className="mt-6 space-y-5 text-sm leading-loose text-muted-foreground md:text-base">
                 {a.concept.body.map((p) => (
                   <p key={p}>{p}</p>
@@ -121,9 +115,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
               <li key={item.title} className={i === 1 ? 'md:translate-y-10' : ''}>
                 <Reveal>
                   <div
-                    className={`relative aspect-[4/5] overflow-hidden shadow-lg ${
-                      i % 2 === 0 ? 'rounded-[3rem_3rem_3rem_0.5rem]' : 'rounded-[3rem_3rem_0.5rem_3rem]'
-                    }`}
+                    className={`relative aspect-[4/5] overflow-hidden shadow-lg rounded-sm`}
                   >
                     <img src={localPhotos[i % 3]} alt="" loading="lazy" className="size-full object-cover" />
                     <div className="absolute inset-0 bg-linear-to-t from-ink/85 via-ink/15 to-transparent" />
@@ -140,18 +132,16 @@ export function HomePage({ lang }: { lang: LangCode }) {
       </section>
 
       {/* 宿のあゆみ：写真を背景に、年表を横に並べる */}
-      <section className="relative isolate overflow-hidden px-5 py-28 text-ink-foreground md:py-40">
+      <section className="on-dark relative isolate overflow-hidden px-5 py-28 text-ink-foreground md:py-40">
         <img src={P.stars} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-ink/75" />
-        <Wave place="top" />
-        <Wave shape="slant" />
         <Reveal className="mx-auto max-w-6xl">
           <p className="kicker text-center">HISTORY</p>
           <h3 className="mt-3 text-center font-serif text-2xl md:text-3xl">{a.history.heading}</h3>
           <ol className="mx-auto mt-12 grid max-w-3xl gap-8 sm:grid-cols-2 md:gap-10">
             {a.history.items.map((item) => (
-              <li key={item.year} className="border-l border-gold/70 pl-5">
-                <p className="font-serif text-2xl text-gold">{item.year}</p>
+              <li key={item.year} className="border-l border-ink-foreground/40 pl-5">
+                <p className="font-display text-3xl">{item.year}</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-foreground/90">{item.text}</p>
               </li>
             ))}
@@ -169,9 +159,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
               <li key={card.page} className={i % 3 === 1 ? 'lg:translate-y-8' : ''}>
                 <Link
                   to={pagePath(lang, card.page)}
-                  className={`group relative block aspect-[4/5] overflow-hidden shadow-md sm:aspect-[4/3] lg:aspect-[4/5] ${
-                    i % 2 === 0 ? 'rounded-[3rem_3rem_3rem_0.5rem]' : 'rounded-[3rem_3rem_0.5rem_3rem]'
-                  }`}
+                  className={`group relative block aspect-[4/5] overflow-hidden shadow-md sm:aspect-[4/3] lg:aspect-[4/5] rounded-sm`}
                 >
                   <img
                     src={card.image}
@@ -184,7 +172,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
                   <div className="absolute inset-x-0 bottom-0 p-5 text-ink-foreground">
                     <p className="font-serif text-xl">{t.nav[card.page]}</p>
                     <p className="mt-1 text-xs leading-relaxed text-ink-foreground/85">{t.home.cards[card.page]}</p>
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs text-gold">
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs text-ink-foreground">
                       {t.ui.more}
                       <Icon name="arrowRight" className="size-3.5 transition group-hover:translate-x-1" />
                     </span>
@@ -199,8 +187,6 @@ export function HomePage({ lang }: { lang: LangCode }) {
       {/* 画面いっぱいの写真（木造りの建物と庭の草花）。文章は置かず、景色だけを大きく見せる */}
       <section aria-hidden="true" className="relative isolate h-[62svh] overflow-hidden md:h-[80svh]">
         <img src={P.hero} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover" />
-        <Wave place="top" />
-        <Wave />
       </section>
 
       {/* 宿泊プラン（管理画面で更新した内容） */}
@@ -214,7 +200,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
               <li key={plan.id}>
                 <Link
                   to={`${pagePath(lang, 'reserve')}?plan=${encodeURIComponent(plan.id)}`}
-                  className="flex h-full flex-col rounded-tl-[2.5rem] rounded-br-[2.5rem] border-t-2 border-gold bg-card p-7 shadow-md transition hover:shadow-lg"
+                  className="flex h-full flex-col rounded-sm border border-t-2 border-t-primary bg-card p-7 shadow-md transition hover:shadow-lg"
                 >
                   <h3 className="font-serif text-lg font-medium">{pick(plan.name, lang)}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{pick(plan.desc, lang)}</p>

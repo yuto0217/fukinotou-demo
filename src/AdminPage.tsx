@@ -359,7 +359,7 @@ function BookingList({
                 <span className="rounded-sm bg-danger/10 px-1.5 py-0.5 text-[10px] text-danger">キャンセル済み</span>
               )}
               {b.lang !== 'ja' && (
-                <span className="rounded-sm bg-gold/15 px-1.5 py-0.5 text-[10px]">
+                <span className="rounded-sm bg-accent/15 px-1.5 py-0.5 text-[10px]">
                   {langLabel[b.lang] ?? b.lang}のページから
                 </span>
               )}

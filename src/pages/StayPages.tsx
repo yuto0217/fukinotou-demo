@@ -107,7 +107,7 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
         <ul className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2 md:grid-cols-3">
           {r.amenities.items.map((item) => (
             <li key={item} className="flex items-center gap-2 rounded-full border bg-card px-5 py-3 text-sm">
-              <Icon name="check" className="size-4 shrink-0 text-gold" />
+              <Icon name="check" className="size-4 shrink-0 text-primary" />
               {item}
             </li>
           ))}
@@ -133,7 +133,7 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
                 <p className="mt-2 text-sm font-medium text-primary">{meal.style}</p>
                 {meal.time && (
                   <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                    <Icon name="clock" className="size-4 text-gold" />
+                    <Icon name="clock" className="size-4 text-primary" />
                     {meal.time}
                   </p>
                 )}
@@ -180,7 +180,7 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
                   <h2 className="font-serif text-xl">{item.name}</h2>
                   {item.hours && (
                     <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-                      <Icon name="clock" className="size-4 text-gold" />
+                      <Icon name="clock" className="size-4 text-primary" />
                       {item.hours}
                     </p>
                   )}

@@ -64,7 +64,7 @@ export function PlansPage({ lang }: { lang: LangCode }) {
             return (
               <li key={plan.id}>
                 <Reveal>
-                  <article className="grid gap-5 rounded-tr-[3rem] rounded-bl-[3rem] border-l-4 border-gold bg-card p-6 shadow-md md:grid-cols-[1fr_auto] md:items-center md:p-8">
+                  <article className="grid gap-5 rounded-sm border-l-4 border-primary bg-card p-6 shadow-md md:grid-cols-[1fr_auto] md:items-center md:p-8">
                     <div>
                       <h2 className="font-serif text-xl md:text-2xl">{pick(plan.name, lang)}</h2>
                       {pick(plan.desc, lang) && (
@@ -89,7 +89,7 @@ export function PlansPage({ lang }: { lang: LangCode }) {
                       </p>
                       <Link
                         to={`${pagePath(lang, 'reserve')}?plan=${encodeURIComponent(plan.id)}`}
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground transition hover:brightness-110"
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-sm font-bold text-accent-foreground transition hover:brightness-110"
                       >
                         <Icon name="calendar" className="size-4" />
                         {t.plans.book}
@@ -117,7 +117,7 @@ export function AccessPage({ lang }: { lang: LangCode }) {
         <div className="grid gap-10 md:grid-cols-2 md:gap-14">
           <Reveal>
             <p className="flex items-start gap-2 text-sm leading-relaxed md:text-base">
-              <Icon name="mapPin" className="mt-0.5 size-5 shrink-0 text-gold" />
+              <Icon name="mapPin" className="mt-0.5 size-5 shrink-0 text-primary" />
               {a.address}
             </p>
             <MapEmbed label={a.map} query={a.mapQuery} />
@@ -131,7 +131,7 @@ export function AccessPage({ lang }: { lang: LangCode }) {
         <div className="grid gap-5 md:grid-cols-2">
           {[a.parking, a.shuttle].map((item) => (
             <Reveal key={item.heading} className="h-full">
-              <article className="h-full rounded-tl-[2.5rem] rounded-br-[2.5rem] border-t-2 border-gold bg-card p-6 shadow-md">
+              <article className="h-full rounded-sm border-t-2 border-primary bg-card p-6 shadow-md">
                 <h2 className="font-serif text-xl">{item.heading}</h2>
                 <p className="mt-3 text-sm leading-relaxed md:text-base">{item.text}</p>
               </article>
@@ -151,7 +151,7 @@ function MapEmbed({ label, query }: { label: string; query: string }) {
       src={`https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`}
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
-      className="mt-6 aspect-[16/9] w-full rounded-[3rem_0.25rem] border"
+      className="mt-6 aspect-[16/9] w-full rounded-sm border"
     />
   )
 }
@@ -169,7 +169,7 @@ export function SightseeingPage({ lang }: { lang: LangCode }) {
               <Reveal className="h-full">
                 {/* 写真は文章の並び順（自然文化園・まるやち湖）に合わせる。ほかは写真がまだないので文章だけ */}
                 <PhotoCard image={[P.lawn, P.pond][i]}>
-                  <p className="inline-flex items-center gap-1 text-xs font-bold text-gold">
+                  <p className="inline-flex items-center gap-1 text-xs font-bold text-primary">
                     <Icon name="mapPin" className="size-3.5" />
                     {spot.distance}
                   </p>
@@ -182,10 +182,10 @@ export function SightseeingPage({ lang }: { lang: LangCode }) {
         </ul>
       </Block>
       <Block kicker="MODEL COURSE" title={s.course.heading} lead={s.course.lead} tone="tint" narrow>
-        <ol className="relative space-y-8 border-l border-gold/60 pl-6">
+        <ol className="relative space-y-8 border-l border-primary/40 pl-6">
           {s.course.steps.map((step) => (
             <li key={step.time} className="relative">
-              <span aria-hidden="true" className="absolute top-1.5 -left-[29px] size-2.5 rounded-full bg-gold" />
+              <span aria-hidden="true" className="absolute top-1.5 -left-[29px] size-2.5 rounded-full bg-primary" />
               <p className="text-xs font-bold text-primary">{step.time}</p>
               <p className="mt-1 font-serif text-lg">{step.title}</p>
               {step.text && <p className="mt-1 text-sm text-muted-foreground">{step.text}</p>}
@@ -213,9 +213,9 @@ export function GuidePageView({ lang }: { lang: LangCode }) {
       <Block kicker="FAQ" title={g.faq.heading} narrow>
         <div className="space-y-3">
           {g.faq.items.map((item) => (
-            <details key={item.q} className="group rounded-tr-[1.5rem] rounded-bl-[1.5rem] border bg-card">
+            <details key={item.q} className="group rounded-sm border bg-card">
               <summary className="flex cursor-pointer list-none items-start gap-3 p-5 font-medium [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className="font-serif text-gold">
+                <span aria-hidden="true" className="font-display text-primary">
                   Q.
                 </span>
                 <span className="flex-1 leading-relaxed">{item.q}</span>

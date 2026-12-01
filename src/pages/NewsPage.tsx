@@ -28,9 +28,9 @@ export function NewsSection({ lang }: { lang: LangCode }) {
               <Reveal className="h-full">
                 <Link
                   to={`${pagePath(lang, 'news')}#news-${item.id}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-tr-[2.5rem] rounded-bl-[2.5rem] border bg-card shadow-sm transition hover:shadow-md"
+                  className="group flex h-full flex-col overflow-hidden rounded-sm border bg-card shadow-sm transition hover:shadow-md"
                 >
-                  <NewsImage item={item} className="cut-slant aspect-[4/3]" />
+                  <NewsImage item={item} className="aspect-[4/3]" />
                   <div className="flex flex-1 flex-col p-5">
                     <time dateTime={item.date} className="text-xs text-muted-foreground">
                       {formatDate(item.date, localeOf(lang), true)}
@@ -98,9 +98,9 @@ export function NewsPage({ lang }: { lang: LangCode }) {
               <article
                 key={item.id}
                 id={`news-${item.id}`}
-                className="scroll-mt-24 overflow-hidden rounded-tr-[2.5rem] rounded-bl-[2.5rem] border bg-card shadow-md"
+                className="scroll-mt-24 overflow-hidden rounded-sm border bg-card shadow-md"
               >
-                <NewsImage item={item} className="cut-slant aspect-[16/9]" />
+                <NewsImage item={item} className="aspect-[16/9]" />
                 <div className="p-6 md:p-8">
                   <time dateTime={item.date} className="text-xs text-muted-foreground">
                     {formatDate(item.date, localeOf(lang), true)}

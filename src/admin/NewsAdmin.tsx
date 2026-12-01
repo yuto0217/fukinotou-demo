@@ -130,7 +130,7 @@ export function NewsAdmin({ onUnauthorized }: { onUnauthorized: () => void }) {
                 {formatDate(item.date, 'ja', true)}
                 {item.published ? (
                   item.date > todayJst() ? (
-                    <span className="rounded-sm bg-gold/15 px-1.5 py-0.5 text-[10px] text-foreground">
+                    <span className="rounded-sm bg-accent/15 px-1.5 py-0.5 text-[10px] text-foreground">
                       公開予定（日付になったら表示）
                     </span>
                   ) : (
