@@ -261,7 +261,7 @@ public/          favicon・OGP 画像・robots.txt
 
 ## 見本サイトとしての設定（本番公開時に外すもの）
 
-- [ ] 画面上部の「見本サイトです」の表示（全言語）
+- [ ] 画面上部の見本の表示「このサイトはご提案用に作成した見本です。」（全言語。文言は Yuto の指定、2026年12月2日）
 - [ ] `index.html` の `<meta name="robots" content="noindex, nofollow">`
 - [ ] `public/robots.txt` の制限と、`public/_headers` の `X-Robots-Tag`
 - [ ] AI で生成したイメージ写真をすべて本物に差し替える

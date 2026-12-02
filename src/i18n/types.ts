@@ -23,7 +23,7 @@ type Item = { label: string; value: string }
 export interface Content {
   meta: { title: string; description: string }
   /** 画面の一番上に出す「見本サイトです」の表示 */
-  demo: { notice: string; link: string }
+  demo: { notice: string }
   /** 宿の名前（ロゴ・フッター） */
   innName: string
   /** メニューに出す各ページの名前 */

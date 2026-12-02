@@ -54,10 +54,7 @@ export function SiteFrame({
 
       {/* 見本サイトであることの表示（すべての言語・すべてのページで必ず出す） */}
       <p className="bg-ink px-5 py-2 text-center text-[11px] leading-relaxed text-ink-foreground/90 md:text-xs">
-        {t.demo.notice}{' '}
-        <a href={creatorUrl} className="underline underline-offset-2 hover:text-ink-foreground">
-          {t.demo.link}
-        </a>
+        {t.demo.notice}
       </p>
 
       <Header lang={lang} t={t} page={page} />

@@ -8,9 +8,7 @@ export const en: Content = {
       'A sample website for Pension Fukinotou, a small wooden inn on the highland plateau (1,200–1,300 m) at the foot of the Yatsugatake Mountains in Hara Village, Nagano.',
   },
   demo: {
-    notice:
-      'This is a sample website made by Site Create as a proposal. Photos are AI-generated images, not actual photos of the inn.',
-    link: 'Visit Site Create',
+    notice: 'This website is a sample created for a proposal.',
   },
   innName: 'Pension Fukinotou',
   nav: {
