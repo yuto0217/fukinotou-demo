@@ -3,9 +3,9 @@ import type { Content } from './types'
 /** English. Translated from ja.ts (same facts only). Readings of names to be confirmed with the inn */
 export const en: Content = {
   meta: {
-    title: 'Pension Fukinotou | A Small Wooden Inn in Hara Village, Yatsugatake (Sample Site)',
+    title: 'Pension Fukinotou | A Relaxing Wooden Inn in Hara Village, Yatsugatake (Sample Site)',
     description:
-      'A sample website for Pension Fukinotou, a small wooden inn on the highland plateau (1,200–1,300 m) at the foot of the Yatsugatake Mountains in Hara Village, Nagano.',
+      'A sample website for Pension Fukinotou, a relaxing wooden inn on the highland plateau (1,200–1,300 m) at the foot of the Yatsugatake Mountains in Hara Village, Nagano.',
   },
   demo: {
     notice: 'This website is a sample created for a proposal.',
@@ -58,7 +58,7 @@ export const en: Content = {
     allPages: 'All pages',
   },
   home: {
-    title: ['At the foot of Yatsugatake,', 'a small wooden inn.'],
+    title: ['At the foot of Yatsugatake,', 'a relaxing wooden inn.'],
     lead: 'A pension in the Hara Village pension village, on a gently sloping plateau 1,200–1,300 m up at the foot of the Yatsugatake Mountains.',
     introHeading: 'A homely place to relax',
     cards: {
