@@ -53,7 +53,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-ink/20 md:bg-linear-to-r md:from-ink/80 md:via-ink/30 md:to-transparent" />
         <div className="on-dark mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
           <p className="kicker">PENSION FUKINOTOU</p>
-          <h1 className="mt-4 font-serif text-[2.1rem] leading-snug font-medium tracking-[0.12em] md:text-6xl md:leading-[1.45]">
+          <h1 className="mt-4 font-serif text-[min(2.1rem,7vw)] leading-snug font-medium tracking-[0.12em] md:text-6xl md:leading-[1.45]">
             {t.home.title.map((line) => (
               <span key={line} className="block">
                 {line}
