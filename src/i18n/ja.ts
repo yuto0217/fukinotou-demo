@@ -43,13 +43,9 @@ export const ja: Content = {
   },
   ui: {
     menu: 'メニュー',
-    language: '言語',
-    menuOpen: 'メニューを開く',
-    menuClose: 'メニューを閉じる',
     skip: '本文へスキップ',
     reserveCta: '空室検索・予約',
     more: 'くわしく見る',
-    allPages: 'すべてのページ',
   },
   home: {
     title: ['八ヶ岳のふもと、', '木造りの落ち着ける宿。'],

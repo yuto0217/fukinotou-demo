@@ -49,13 +49,9 @@ export const en: Content = {
   },
   ui: {
     menu: 'Menu',
-    language: 'Language',
-    menuOpen: 'Open menu',
-    menuClose: 'Close menu',
     skip: 'Skip to content',
     reserveCta: 'Check availability',
     more: 'Learn more',
-    allPages: 'All pages',
   },
   home: {
     title: ['At the foot of Yatsugatake,', 'a relaxing wooden inn.'],

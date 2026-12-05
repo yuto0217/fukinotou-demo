@@ -68,7 +68,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
       <NewsSection lang={lang} />
 
       {/* WELCOME：宿のコンセプト・土地の魅力・あゆみ（以前の「宿について」のページ）。写真を大きく見せる */}
-      <section id="about" className="relative isolate scroll-mt-20 overflow-hidden px-5 pt-20 pb-16 md:pt-28 md:pb-24">
+      <section id="about" className="relative isolate scroll-mt-32 overflow-hidden px-5 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-6xl">
           {/* WELCOME：見出しを先に、その下に大きな写真1枚と短い紹介文 */}
           <Reveal>

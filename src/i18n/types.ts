@@ -32,14 +32,10 @@ export interface Content {
   pages: Record<SitePage, { title: string; lead: string }>
   ui: {
     menu: string
-    language: string
-    menuOpen: string
-    menuClose: string
     skip: string
     /** どのページにも出す予約ボタン */
     reserveCta: string
     more: string
-    allPages: string
   }
   home: {
     title: string[]
