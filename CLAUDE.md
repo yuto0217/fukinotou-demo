@@ -24,9 +24,9 @@ npm run cf-typegen  # wrangler.jsonc のバインディングから worker-confi
 - ホスティング：Cloudflare Workers（静的アセット＋ `worker/index.ts`）。`@cloudflare/vite-plugin` と `wrangler.jsonc` で構成
   - `assets.not_found_handling: "single-page-application"` で SPA のフォールバック
   - `/api/*` は `run_worker_first` で常に Worker が処理する
-- データ：Cloudflare D1（バインディング `DB`）。`wrangler.jsonc` に ID を書かず、初回のデプロイで自動作成する。写真も D1 の `images` テーブルに入れる（R2 はアカウントで有効にする手続きが要るため使わない）
+- データ：Cloudflare D1（バインディング `DB`）。**無料プランの D1 は10個までのため、新しい見本サイトは専用の D1 を作らず、共有の D1（`yokohamaya-demo-db`、ID `8b4dd7c2-fcfa-4c9b-aebb-ce09ddf217e9`）を使う**（Yuto の指示、2026年12月5日）。`wrangler.jsonc` の `database_name`・`database_id` をこの D1 にし、`vars` の `DB_PREFIX` を宿のローマ字（例 `uoiwa`）にすると、テーブル名の頭に `uoiwa_` が付いて宿ごとに分かれる（`worker/db.ts`）。`worker-configuration.d.ts` の `DB_PREFIX` も合わせる。本番にするときは宿専用の D1 を作って `database_id` を書き換え、`DB_PREFIX` を空にする。写真も D1 の `images` テーブルに入れる（R2 はアカウントで有効にする手続きが要るため使わない）
 - 設定は Cloudflare 公式テンプレート（`npm create cloudflare -- --framework=react`）に準拠。バージョンを上げるときは各公式ドキュメントを確認する
-- リポジトリ名と Worker 名（`wrangler.jsonc` の `name`）は `fukinotou-demo`（テンプレートでは `-demo` を付けないが、今の見本の URL と Cloudflare の接続をそのまま使うため、Yuto の指示で以前の見本のリポジトリを作り替えた。2026年12月1日）。D1 の名前は `fukinotou-demo-db`
+- リポジトリ名と Worker 名（`wrangler.jsonc` の `name`）は `fukinotou-demo`（テンプレートでは `-demo` を付けないが、今の見本の URL と Cloudflare の接続をそのまま使うため、Yuto の指示で以前の見本のリポジトリを作り替えた。2026年12月1日）。D1 は共有にする前から使っている専用の `fukinotou-demo-db`（`DB_PREFIX` は空）
 - 本番は GitHub の main に入ったものを Cloudflare Workers Builds が自動でデプロイする
 
 ### 守ること
@@ -35,7 +35,7 @@ npm run cf-typegen  # wrangler.jsonc のバインディングから worker-confi
 - シークレットはコードに書かない。本番は Cloudflare のダッシュボード（Workers → fukinotou-demo → 設定 → 変数とシークレット、種類は「シークレット」）か `npx wrangler secret put`、ローカルは `.dev.vars`（コミットしない。見本は `.dev.vars.example`）
   - 「テキスト」で入れた値は次のデプロイで消える。「ビルド」の中の変数とシークレットは Worker からは読めない
 - バインディングを変えたら `npm run cf-typegen`
-- D1 のテーブルは `worker/schema.ts` が初回のアクセスで作る。列を足すときは ALTER TABLE を追記する（既存の文は書き換えない）
+- D1 のテーブルは `worker/schema.ts` が初回のアクセスで作る（SQL のテーブル名は `bookings` などのまま書く。接頭辞は `worker/db.ts` が付ける。新しいテーブルを足したら `worker/db.ts` の `TABLES` にも足す）。列を足すときは ALTER TABLE を追記する（既存の文は書き換えない）
 - 新しい依存関係は必要最小限にする（アイコンも `src/components/ui.tsx` に SVG で持つ）
 - `package-lock.json` のバージョンを不用意に上げない
 
@@ -66,6 +66,7 @@ worker/
   admin.ts       管理画面のログイン（パスワード → 署名つき Cookie）
   booking.ts     空室・予約の API
   schema.ts      D1 のテーブル
+  db.ts          共有の D1 で、テーブル名に宿ごとの接頭辞を付ける
 public/          favicon・OGP 画像・robots.txt
 ```
 
