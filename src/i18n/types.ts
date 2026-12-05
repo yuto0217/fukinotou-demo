@@ -53,8 +53,8 @@ export interface Content {
     title: string[]
     lead: string
     introHeading: string
-    /** 各ページへの入口のカードの説明 */
-    cards: Partial<Record<SitePage, string>>
+    /** 各ページへの入口のカードの区切りの見出し（「〇〇をもっと知る」） */
+    cardsHeading: string
   }
   /** トップページの WELCOME（宿のコンセプトと宿の物語を1つの区切りに）と、そのすぐ後の土地の魅力（LOCAL） */
   about: {

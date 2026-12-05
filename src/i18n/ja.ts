@@ -34,7 +34,7 @@ export const ja: Content = {
     },
     plans: {
       title: '宿泊プラン',
-      lead: '気になるプランから、そのままご予約いただけます。',
+      lead: '',
     },
     access: { title: 'アクセス', lead: '中央道 諏訪南ICから約15分。JR茅野駅からはタクシーで約25分です。' },
     sightseeing: { title: '周辺観光', lead: '八ヶ岳自然文化園まで歩いて2分。原村と八ヶ岳の見どころをご紹介します。' },
@@ -51,14 +51,7 @@ export const ja: Content = {
     title: ['八ヶ岳のふもと、', '木造りの落ち着ける宿。'],
     lead: '八ケ岳山麓の標高1,200〜1,300mに広がるなだらかな高原、原村のペンションビレッジにあるペンションです。',
     introHeading: 'ほっとするアットホームな空間',
-    cards: {
-      rooms: 'ツイン・トリプル・4ベッドの洋室',
-      cuisine: '原村の高原野菜を使った朝食',
-      facilities: '談話室・食堂・お風呂と、季節の楽しみ',
-      sightseeing: '八ヶ岳自然文化園まで歩いて2分',
-      access: 'お車・電車での行き方と駐車場',
-      guide: 'チェックイン・お支払い・お子さまの料金',
-    },
+    cardsHeading: 'ふきのとうをもっと知る',
   },
   about: {
     concept: {

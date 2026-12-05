@@ -32,7 +32,7 @@ export const en: Content = {
       title: 'Facilities',
       lead: 'Our lounge, dining room and baths, and what to enjoy in Hara Village each season.',
     },
-    plans: { title: 'Plans', lead: 'Choose a plan and book it directly.' },
+    plans: { title: 'Plans', lead: '' },
     access: {
       title: 'Access',
       lead: 'About 15 minutes from Suwa-Minami IC on the Chuo Expressway, or about 25 minutes by taxi from JR Chino Station.',
@@ -57,14 +57,7 @@ export const en: Content = {
     title: ['At the foot of Yatsugatake,', 'a relaxing wooden inn.'],
     lead: 'A pension in the Hara Village pension village, on a gently sloping plateau 1,200–1,300 m up at the foot of the Yatsugatake Mountains.',
     introHeading: 'A homely place to relax',
-    cards: {
-      rooms: 'Western-style rooms with twin, triple and four beds',
-      cuisine: 'Breakfast with local highland vegetables',
-      facilities: 'Lounge, dining room, baths and seasonal fun',
-      sightseeing: 'A two-minute walk to the Nature and Culture Park',
-      access: 'Getting here by car or train, and parking',
-      guide: 'Check-in, payment and children’s rates',
-    },
+    cardsHeading: 'Discover Pension Fukinotou',
   },
   about: {
     concept: {
