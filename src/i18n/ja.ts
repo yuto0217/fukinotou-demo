@@ -67,8 +67,6 @@ export const ja: Content = {
       ],
     },
     story: {
-      heading: 'ふきのとうの物語',
-      lead: '1981年に八ヶ岳のふもと、原村で開業してから40年あまり。ふきのとうのこれまでと、これからのお話です。',
       episodes: [
         {
           kind: 'craft',

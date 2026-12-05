@@ -73,8 +73,6 @@ export const en: Content = {
       ],
     },
     story: {
-      heading: 'The Fukinotou story',
-      lead: 'We opened in Hara Village at the foot of Yatsugatake in 1981, more than 40 years ago. Here is a little about our past and what lies ahead.',
       episodes: [
         {
           kind: 'craft',
