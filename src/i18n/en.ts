@@ -70,14 +70,36 @@ export const en: Content = {
     concept: {
       body: [
         'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. Our lounge has picture books, manga and a tea set, so you can relax just as you would at home.',
-        'We hope to make your stay one you will want to come back to.',
       ],
     },
-    history: {
-      heading: 'Our story',
-      items: [
-        { year: '1981', text: 'Opened in the Second Pension Village of Hara Village' },
-        { year: '40+ years', text: 'Welcoming a few groups at a time, mainly families and older guests' },
+    story: {
+      heading: 'The Fukinotou story',
+      lead: 'We opened in Hara Village at the foot of Yatsugatake in 1981, more than 40 years ago. Here is a little about our past and what lies ahead.',
+      episodes: [
+        {
+          kind: 'craft',
+          label: 'What we care about',
+          title: 'Breakfast made with Hara Village vegetables',
+          body: [
+            'Hara Village grows highland vegetables, and its summer celery harvest is the largest in Japan. For breakfast, we serve dishes made with highland vegetables grown in the village.',
+          ],
+        },
+        {
+          kind: 'land',
+          label: 'This land',
+          title: 'Hara Village through the seasons',
+          body: [
+            'In summer, the Hara highland morning market and the starlight film festival; in autumn, the red and gold maples and larches around Maruyachi Lake; in winter, the ski areas nearby in Fujimi. We are happy to recommend places to eat and see nearby.',
+          ],
+        },
+        {
+          kind: 'future',
+          label: 'Looking ahead',
+          title: 'Take it slow on a quiet plateau',
+          body: [
+            'At our small wooden inn at the foot of Yatsugatake, we hope you will relax just as you would at home. We hope to make your stay one you will want to come back to.',
+          ],
+        },
       ],
     },
     local: {
