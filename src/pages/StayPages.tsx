@@ -123,7 +123,7 @@ export function OnsenPage({ lang }: { lang: LangCode }) {
   const o = contents[lang].onsen
   if (!o) return null
   return (
-    <StayPage lang={lang} page="onsen" kicker="ONSEN" image={P.bath1 ?? P.hero}>
+    <StayPage lang={lang} page="onsen" kicker={o.kicker ?? 'ONSEN'} image={P.bath1 ?? P.hero}>
       <Block>
         <div className="space-y-16 md:space-y-24">
           {o.baths.map((bath, i) => (

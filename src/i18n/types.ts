@@ -110,8 +110,10 @@ export interface Content {
   /**
    * 温泉・お風呂のページ（sitePages に 'onsen' を入れた宿だけ。ない宿は書かない）
    * baths：浴場ごと（写真は前から bath1・bath2）。spring：泉質など。rules：入浴のきまり
+   * kicker：ページの上の英字の添え字（省くと ONSEN。温泉ではないお風呂の宿は BATH など）
    */
   onsen?: {
+    kicker?: string
     baths: { name: string; hours: string; text: string }[]
     spring: { heading: string; items: Item[]; note: string }
     rules: { heading: string; items: string[] }
