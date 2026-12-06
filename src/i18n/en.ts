@@ -63,39 +63,26 @@ export const en: Content = {
     cardsHeading: 'Discover Pension Fukinotou',
   },
   about: {
-    concept: {
-      body: [
-        'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. Our lounge has picture books, manga and a tea set, so you can relax just as you would at home. We welcome only a small number of guests and groups at a time.',
-      ],
-    },
-    story: {
-      episodes: [
-        {
-          kind: 'craft',
-          label: 'What we care about',
-          title: 'Breakfast made with Hara Village vegetables',
-          body: [
-            'Hara Village grows highland vegetables, and its summer celery harvest is the largest in Japan. For breakfast, we serve dishes made with highland vegetables grown in the village.',
-          ],
-        },
-        {
-          kind: 'land',
-          label: 'This land',
-          title: 'Hara Village through the seasons',
-          body: [
-            'In summer, the Hara highland morning market and the starlight film festival; in autumn, the red and gold maples and larches around Maruyachi Lake; in winter, the ski areas nearby in Fujimi. We are happy to recommend places to eat and see nearby.',
-          ],
-        },
-        {
-          kind: 'future',
-          label: 'Looking ahead',
-          title: 'Take it slow on a quiet plateau',
-          body: [
-            'At our small wooden inn at the foot of Yatsugatake, we hope you will relax just as you would at home. We hope to make your stay one you will want to come back to.',
-          ],
-        },
-      ],
-    },
+    sections: [
+      {
+        title: 'A small wooden pension at the foot of Yatsugatake',
+        body: [
+          'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. We welcome only a small number of guests and groups at a time.',
+        ],
+      },
+      {
+        title: 'A lounge where you can relax as if at home',
+        body: [
+          'Our lounge has picture books, manga and a tea set, so you can relax just as you would at home. We are happy to recommend places to eat and see nearby. We hope to make your stay one you will want to come back to.',
+        ],
+      },
+      {
+        title: 'Breakfast made with Hara Village vegetables',
+        body: [
+          'Hara Village grows highland vegetables, and its summer celery harvest is the largest in Japan. For breakfast, we serve dishes made with highland vegetables grown in the village.',
+        ],
+      },
+    ],
     local: {
       heading: 'Yatsugatake and Hara Village',
       lead: 'A gently sloping plateau, 1,200–1,300 m up on the western foot of the Yatsugatake Mountains.',
