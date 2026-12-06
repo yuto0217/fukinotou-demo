@@ -11,6 +11,7 @@ export const en: Content = {
     notice: 'This website is a sample created for a proposal.',
   },
   innName: 'Pension Fukinotou',
+  area: 'HARA, YATSUGATAKE',
   nav: {
     home: 'Home',
     rooms: 'Rooms',

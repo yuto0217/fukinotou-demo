@@ -38,6 +38,8 @@ export interface Content {
   demo: { notice: string }
   /** 宿の名前（ロゴ・フッター） */
   innName: string
+  /** ヘッダーの宿名の横に出す地名の英字（例：HARA, YATSUGATAKE） */
+  area: string
   /** メニューに出す各ページの名前 */
   nav: { home: string } & Record<SitePage, string>
   /** 各ページの上の見出し（タイトルと、ひとこと説明） */

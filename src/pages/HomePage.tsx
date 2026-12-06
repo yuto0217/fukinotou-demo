@@ -12,19 +12,19 @@ import { NewsSection } from './NewsPage'
 
 /** 各ページへの入口のカード（写真と、写真のどこを見せるか） */
 const cards: { page: SitePage; image: string; position?: string }[] = [
-  { page: 'rooms', image: P.twin },
-  { page: 'cuisine', image: P.breakfast },
+  { page: 'rooms', image: P.room1 },
+  { page: 'cuisine', image: P.meal1 },
   { page: 'facilities', image: P.lounge },
-  { page: 'sightseeing', image: P.lawn },
-  { page: 'access', image: P.entrance },
-  { page: 'guide', image: P.dining },
+  { page: 'sightseeing', image: P.spot1 },
+  { page: 'access', image: P.exterior },
+  { page: 'guide', image: P.meal2 },
 ]
 
 /** WELCOME の写真（1枚だけ。宿の物語の横にも止めておく。談話室・外観・オーナーの写真など） */
-const welcomePhoto = P.lounge
+const welcomePhoto = P.welcome
 
-/** 土地の魅力（LOCAL）の写真（文章の並び順：高原野菜・自然文化園・まるやち湖） */
-const localPhotos = [P.vegetables, P.lawn, P.pond]
+/** 土地の魅力（LOCAL）の写真（about.local.items の並び順） */
+const localPhotos = [P.food, P.spot1, P.spot2]
 
 /**
  * トップページ：大きな写真で宿の雰囲気を伝える（予約はヘッダー・スマホ下部のボタンから）。
@@ -62,7 +62,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-ink/90 via-ink/30 to-ink/20 md:bg-linear-to-r md:from-ink/80 md:via-ink/30 md:to-transparent" />
         <div className="on-dark mx-auto w-full max-w-7xl px-5 pt-20 pb-16 text-ink-foreground md:px-10 md:pb-28">
-          <p className="kicker">PENSION FUKINOTOU</p>
+          <p className="kicker">{contents.en.innName.toUpperCase()}</p>
           <h1 className="mt-4 font-serif text-[min(2.1rem,7vw)] leading-snug font-medium tracking-[0.12em] md:text-6xl md:leading-[1.45]">
             {t.home.title.map((line) => (
               <span key={line} className="block">

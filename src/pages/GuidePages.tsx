@@ -112,7 +112,7 @@ export function PlansPage({ lang }: { lang: LangCode }) {
 export function AccessPage({ lang }: { lang: LangCode }) {
   const a = contents[lang].access
   return (
-    <GuidePage lang={lang} page="access" kicker="ACCESS" image={P.entrance}>
+    <GuidePage lang={lang} page="access" kicker="ACCESS" image={P.exterior}>
       <Block>
         <div className="grid gap-10 md:grid-cols-2 md:gap-14">
           <Reveal>
@@ -161,14 +161,14 @@ function MapEmbed({ label, query }: { label: string; query: string }) {
 export function SightseeingPage({ lang }: { lang: LangCode }) {
   const s = contents[lang].sightseeing
   return (
-    <GuidePage lang={lang} page="sightseeing" kicker="SIGHTSEEING" image={P.pond}>
+    <GuidePage lang={lang} page="sightseeing" kicker="SIGHTSEEING" image={P.spot2}>
       <Block wide>
         <ul className="grid gap-5 sm:grid-cols-2 md:gap-6">
           {s.spots.map((spot, i) => (
             <li key={spot.name}>
               <Reveal className="h-full">
-                {/* 写真は文章の並び順（自然文化園・まるやち湖）に合わせる。ほかは写真がまだないので文章だけ */}
-                <PhotoCard image={[P.lawn, P.pond][i]}>
+                {/* 写真は前から2つ（spot1・spot2）。3つ目からは文章だけ */}
+                <PhotoCard image={[P.spot1, P.spot2][i]}>
                   <p className="inline-flex items-center gap-1 text-xs font-bold text-primary">
                     <Icon name="mapPin" className="size-3.5" />
                     {spot.distance}
@@ -202,7 +202,7 @@ export function SightseeingPage({ lang }: { lang: LangCode }) {
 export function GuidePageView({ lang }: { lang: LangCode }) {
   const g = contents[lang].guide
   return (
-    <GuidePage lang={lang} page="guide" kicker="INFORMATION" image={P.entrance}>
+    <GuidePage lang={lang} page="guide" kicker="INFORMATION" image={P.exterior}>
       <Block kicker="INFORMATION" title={g.info.heading} narrow>
         <InfoList items={g.info.items} />
       </Block>

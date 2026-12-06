@@ -1,6 +1,6 @@
 /**
  * 宿の中身を紹介するページ：客室・お料理・館内と過ごし方（宿のコンセプトなどはトップの WELCOME）
- * ふきのとうは温泉がないため、温泉のページは外し、お風呂は館内のページで案内している
+ * 温泉のない宿は、温泉のページを sitePages から外し、お風呂は館内のページで案内する（ふきのとうも外している）
  * 文章は src/i18n/ の各言語のファイル。写真は AI で生成したイメージ（本物が届いたら差し替える）
  */
 import type { ReactNode } from 'react'
@@ -50,8 +50,8 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
   const r = t.rooms
   const locale = languages.find((l) => l.code === lang)!.htmlLang
   const plans = usePlans()
-  // 写真は文章の並び順（ツイン・トリプル）に合わせる
-  const photos = [P.twin, P.triple]
+  // 写真は文章の並び順に合わせる（room1・room2）
+  const photos = [P.room1, P.room2]
 
   /** その部屋のプランの一番安い料金（宿の方が管理画面で決めたもの） */
   const lowestPrice = (room: (typeof r.items)[number]['type']) => {
@@ -60,7 +60,7 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
   }
 
   return (
-    <StayPage lang={lang} page="rooms" kicker="ROOMS" image={P.triple} position="center 60%">
+    <StayPage lang={lang} page="rooms" kicker="ROOMS" image={P.room2} position="center 60%">
       <Block>
         <div className="space-y-16 md:space-y-24">
           {r.items.map((room, i) => (
@@ -122,13 +122,13 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
 export function CuisinePage({ lang }: { lang: LangCode }) {
   const c = contents[lang].cuisine
   return (
-    <StayPage lang={lang} page="cuisine" kicker="DINING" image={P.breakfast}>
+    <StayPage lang={lang} page="cuisine" kicker="DINING" image={P.meal1}>
       <Block wide>
         <div className="grid gap-6 md:grid-cols-2">
           {c.meals.map((meal, i) => (
             <Reveal key={meal.name} className="h-full">
-              {/* 写真は文章の並び順（朝食・食堂）に合わせる */}
-              <PhotoCard image={[P.breakfast, P.dining][i % 2]}>
+              {/* 写真は文章の並び順に合わせる（meal1・meal2） */}
+              <PhotoCard image={[P.meal1, P.meal2][i % 2]}>
                 <h2 className="font-serif text-2xl">{meal.name}</h2>
                 <p className="mt-2 text-sm font-medium text-primary">{meal.style}</p>
                 {meal.time && (
@@ -144,7 +144,7 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
         </div>
       </Block>
       <Block tone="tint">
-        <MediaRow image={P.vegetables} reverse>
+        <MediaRow image={P.food} reverse>
           <p className="kicker">VEGETABLES</p>
           <h2 className="mt-3 font-serif text-2xl">{c.menu.heading}</h2>
           <ul className="mt-6 divide-y border-y">
@@ -175,8 +175,8 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
           {f.items.map((item, i) => (
             <li key={item.name}>
               <Reveal className="h-full">
-                {/* 写真は文章の並び順（談話室・食堂）に合わせる。お風呂・冷蔵庫は写真がまだないので文章だけ */}
-                <PhotoCard image={[P.lounge, P.dining][i]}>
+                {/* 写真は前から2つ（lounge・meal2）。3つ目からは文章だけ */}
+                <PhotoCard image={[P.lounge, P.meal2][i]}>
                   <h2 className="font-serif text-xl">{item.name}</h2>
                   {item.hours && (
                     <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
@@ -195,8 +195,8 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
         <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
           {f.activities.items.map((item, i) => (
             <li key={item.name}>
-              {/* 写真は文章の並び順（夏・秋）に合わせる。冬は写真がまだないので文章だけ */}
-              <PhotoCard image={[P.lawn, P.pond][i]}>
+              {/* 写真は前から2つ（spot1・spot2）。3つ目からは文章だけ */}
+              <PhotoCard image={[P.spot1, P.spot2][i]}>
                 <h3 className="font-serif text-lg">{item.name}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
                 <p className="mt-4 text-xs font-bold text-primary">{item.note}</p>

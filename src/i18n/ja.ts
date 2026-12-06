@@ -14,6 +14,7 @@ export const ja: Content = {
     notice: 'このサイトはご提案用に作成した見本です。',
   },
   innName: 'ペンション ふきのとう',
+  area: 'HARA, YATSUGATAKE',
   nav: {
     home: 'トップ',
     rooms: '客室',
