@@ -255,7 +255,8 @@ export const en: Content = {
         text: 'A lake below the park. The autumn leaves with Yatsugatake behind are a highlight.',
       },
       { name: 'Tateshina Jiyu Noen', distance: '5 min by car', text: '' },
-      { name: 'Fujimi Panorama Resort / Mt. Nyukasa', distance: '20 min by car', text: 'A ski resort in winter.' },
+      { name: 'Fujimi Panorama Resort / Mt. Nyukasa', distance: '20 min by car', text: 'Take the gondola up to the Nyukasa marshland and Mt. Nyukasa. A ski resort in winter.' },
+      { name: 'Yatsugatake Farm flower fields "Yatsu Garden"', distance: '', text: 'Flower fields opened in early summer 2025 (closed in winter).' },
     ],
     course: {
       heading: 'More places nearby',
