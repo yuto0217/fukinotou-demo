@@ -31,6 +31,22 @@
 	],
 	"vars": {
 		"DB_PREFIX": ""
+	},
+	/**
+	 * プレビュー（Workers Builds が作る確認用の版）の設定。Wrangler の決まりで必須（ないとビルドが失敗する）。
+	 * この宿の本番の D1 には触れず、見本どうしで共有している D1（yokohamaya-demo-db）を、テーブル名の接頭辞 fukinotou_preview を付けて使う（worker/db.ts）。新しい見本を作ったら、接頭辞を「宿の接頭辞_preview」に書き換える
+	 */
+	"previews": {
+		"vars": {
+			"DB_PREFIX": "fukinotou_preview"
+		},
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "yokohamaya-demo-db",
+				"database_id": "8b4dd7c2-fcfa-4c9b-aebb-ce09ddf217e9"
+			}
+		]
 	}
 	/**
 	 * シークレット（コードに書かない）
