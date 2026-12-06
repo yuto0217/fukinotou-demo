@@ -120,7 +120,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
               {stories.length > 0 && (
                 <ol className="mt-12 space-y-12 border-t border-border pt-12 md:mt-16 md:space-y-16 md:pt-16">
                   {stories.map((ep) => (
-                    <li key={ep.kind}>
+                    <li key={ep.title}>
                       <Reveal>
                         <p className="kicker flex items-center gap-3">
                           <span aria-hidden="true" className="h-px w-8 bg-current" />

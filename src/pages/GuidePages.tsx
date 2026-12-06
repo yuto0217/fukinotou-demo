@@ -169,11 +169,14 @@ export function SightseeingPage({ lang }: { lang: LangCode }) {
               <Reveal className="h-full">
                 {/* 写真は前から2つ（spot1・spot2）。3つ目からは文章だけ */}
                 <PhotoCard image={[P.spot1, P.spot2][i]}>
-                  <p className="inline-flex items-center gap-1 text-xs font-bold text-primary">
-                    <Icon name="mapPin" className="size-3.5" />
-                    {spot.distance}
-                  </p>
-                  <h2 className="mt-2 font-serif text-xl">{spot.name}</h2>
+                  {/* 距離が分からないとき（空欄）は出さない */}
+                  {spot.distance && (
+                    <p className="mb-2 inline-flex items-center gap-1 text-xs font-bold text-primary">
+                      <Icon name="mapPin" className="size-3.5" />
+                      {spot.distance}
+                    </p>
+                  )}
+                  <h2 className="font-serif text-xl">{spot.name}</h2>
                   {spot.text && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{spot.text}</p>}
                 </PhotoCard>
               </Reveal>
@@ -207,8 +210,9 @@ export function GuidePageView({ lang }: { lang: LangCode }) {
         <InfoList items={g.info.items} />
       </Block>
       <Block kicker="CANCELLATION" title={g.cancel.heading} tone="tint" narrow>
-        <InfoList items={g.cancel.items} labelWidth="13rem" />
-        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">※ {g.cancel.note}</p>
+        {/* キャンセル規定が分からない宿は items を空にし、note に「お問い合わせください」と書く */}
+        {g.cancel.items.length > 0 && <InfoList items={g.cancel.items} labelWidth="13rem" />}
+        <p className={`${g.cancel.items.length > 0 ? 'mt-4 text-xs' : 'text-sm'} leading-relaxed text-muted-foreground`}>※ {g.cancel.note}</p>
       </Block>
       <Block kicker="FAQ" title={g.faq.heading} narrow>
         <div className="space-y-3">
