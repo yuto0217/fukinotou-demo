@@ -6,19 +6,27 @@ import { pick } from '../booking/content'
 import { usePlans } from '../booking/useContent'
 import { SiteFrame } from '../components/SiteFrame'
 import { Heading, Icon, Reveal, KeepWords } from '../components/ui'
-import { contents, languages, pagePath, type LangCode, type SitePage } from '../i18n'
+import { contents, languages, pagePath, sitePages, type LangCode, type SitePage } from '../i18n'
 import { storyKinds } from '../i18n/types'
 import { NewsSection } from './NewsPage'
 
-/** 各ページへの入口のカード（写真と、写真のどこを見せるか） */
-const cards: { page: SitePage; image: string; position?: string }[] = [
-  { page: 'rooms', image: P.room1 },
-  { page: 'cuisine', image: P.meal1 },
-  { page: 'facilities', image: P.lounge },
-  { page: 'sightseeing', image: P.spot1 },
-  { page: 'access', image: P.exterior },
-  { page: 'guide', image: P.meal2 },
-]
+/**
+ * 各ページへの入口のカード（写真と、写真のどこを見せるか）。
+ * sitePages にあるページだけを前から6枚（温泉の宿は温泉のカードが入り、ご利用案内のカードが外れる）
+ */
+const cards: { page: SitePage; image: string; position?: string }[] = (
+  [
+    { page: 'rooms', image: P.room1 },
+    { page: 'onsen', image: P.bath1 ?? P.hero },
+    { page: 'cuisine', image: P.meal1 },
+    { page: 'facilities', image: P.lounge },
+    { page: 'sightseeing', image: P.spot1 },
+    { page: 'access', image: P.exterior },
+    { page: 'guide', image: P.meal2 },
+  ] as const
+)
+  .filter((card) => sitePages.includes(card.page))
+  .slice(0, 6)
 
 /** WELCOME の写真（1枚だけ。宿の物語の横にも止めておく。談話室・外観・オーナーの写真など） */
 const welcomePhoto = P.welcome

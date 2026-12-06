@@ -1,6 +1,6 @@
 /**
- * 宿の中身を紹介するページ：客室・お料理・館内と過ごし方（宿のコンセプトなどはトップの WELCOME）
- * 温泉のない宿は、温泉のページを sitePages から外し、お風呂は館内のページで案内する（ふきのとうも外している）
+ * 宿の中身を紹介するページ：客室・温泉・お料理・館内と過ごし方（宿のコンセプトなどはトップの WELCOME）
+ * 温泉のない宿は、温泉のページを sitePages に入れず、お風呂は館内のページで案内する
  * 文章は src/i18n/ の各言語のファイル。写真は AI で生成したイメージ（本物が届いたら差し替える）
  */
 import type { ReactNode } from 'react'
@@ -10,7 +10,7 @@ import { usePlans } from '../booking/useContent'
 import { PageHeader, SiteFrame } from '../components/SiteFrame'
 import { Icon, Reveal } from '../components/ui'
 import { contents, languages, type LangCode, type SitePage } from '../i18n'
-import { Block, MediaRow, PhotoCard } from './parts'
+import { Block, InfoList, MediaRow, PhotoCard } from './parts'
 
 /** ページの枠（タイトル・説明・上の写真） */
 function StayPage({
@@ -108,6 +108,48 @@ export function RoomsPage({ lang }: { lang: LangCode }) {
           {r.amenities.items.map((item) => (
             <li key={item} className="flex items-center gap-2 rounded-full border bg-card px-5 py-3 text-sm">
               <Icon name="check" className="size-4 shrink-0 text-primary" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Block>
+    </StayPage>
+  )
+}
+
+/* ---------- 温泉・お風呂（sitePages に 'onsen' がある宿だけ） ---------- */
+
+export function OnsenPage({ lang }: { lang: LangCode }) {
+  const o = contents[lang].onsen
+  if (!o) return null
+  return (
+    <StayPage lang={lang} page="onsen" kicker="ONSEN" image={P.bath1 ?? P.hero}>
+      <Block>
+        <div className="space-y-16 md:space-y-24">
+          {o.baths.map((bath, i) => (
+            // 写真は前から bath1・bath2。3つ目からは2枚を繰り返す
+            <MediaRow key={bath.name} image={[P.bath1, P.bath2].filter(Boolean)[i % 2] ?? P.hero} reverse={i % 2 === 1}>
+              <h2 className="font-serif text-2xl leading-snug">{bath.name}</h2>
+              {bath.hours && (
+                <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                  <Icon name="clock" className="size-4 text-primary" />
+                  {bath.hours}
+                </p>
+              )}
+              <p className="mt-4 text-sm leading-loose md:text-base">{bath.text}</p>
+            </MediaRow>
+          ))}
+        </div>
+      </Block>
+      <Block kicker="SPRING" title={o.spring.heading} narrow>
+        <InfoList items={o.spring.items} />
+        {o.spring.note && <p className="mt-3 text-xs text-muted-foreground">※ {o.spring.note}</p>}
+      </Block>
+      <Block kicker="MANNERS" title={o.rules.heading} narrow>
+        <ul className="space-y-3">
+          {o.rules.items.map((item) => (
+            <li key={item} className="flex gap-3 text-sm leading-relaxed md:text-base">
+              <Icon name="check" className="mt-1 size-4 shrink-0 text-primary" />
               {item}
             </li>
           ))}

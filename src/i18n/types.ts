@@ -5,8 +5,26 @@ import type { RoomType } from '../booking/rules'
  * 宿泊プラン・料金・お知らせは宿の方が管理画面で変えるので、ここにはない（データベースにある）。
  */
 
-/** 宿のサイトのページ（トップと予約ページ以外）。並び順がメニューの順 */
-export const sitePages = [
+/**
+ * 宿のサイトに置けるページ（トップと予約ページ以外）。
+ * onsen（温泉・お風呂）は、温泉や特色のあるお風呂がある宿だけ sitePages に入れる（文章は Content の onsen）
+ */
+export type SitePage =
+  | 'rooms'
+  | 'onsen'
+  | 'cuisine'
+  | 'facilities'
+  | 'plans'
+  | 'access'
+  | 'sightseeing'
+  | 'guide'
+  | 'news'
+
+/**
+ * この宿のサイトで使うページ。並び順がメニューの順。
+ * 温泉の宿は 'rooms' の次に 'onsen' を入れ、Content の onsen を書き、写真の bath1・bath2 を入れる
+ */
+export const sitePages: readonly SitePage[] = [
   'rooms',
   'cuisine',
   'facilities',
@@ -15,8 +33,7 @@ export const sitePages = [
   'sightseeing',
   'guide',
   'news',
-] as const
-export type SitePage = (typeof sitePages)[number]
+]
 
 type Item = { label: string; value: string }
 
@@ -40,7 +57,7 @@ export interface Content {
   innName: string
   /** ヘッダーの宿名の横に出す地名の英字（例：HARA, YATSUGATAKE） */
   area: string
-  /** メニューに出す各ページの名前 */
+  /** メニューに出す各ページの名前（使わないページの分も書いておく。sitePages にないページは出ない） */
   nav: { home: string } & Record<SitePage, string>
   /** 各ページの上の見出し（タイトルと、ひとこと説明） */
   pages: Record<SitePage, { title: string; lead: string }>
@@ -89,6 +106,15 @@ export interface Content {
       facilities: string[]
     }[]
     amenities: { heading: string; items: string[] }
+  }
+  /**
+   * 温泉・お風呂のページ（sitePages に 'onsen' を入れた宿だけ。ない宿は書かない）
+   * baths：浴場ごと（写真は前から bath1・bath2）。spring：泉質など。rules：入浴のきまり
+   */
+  onsen?: {
+    baths: { name: string; hours: string; text: string }[]
+    spring: { heading: string; items: Item[]; note: string }
+    rules: { heading: string; items: string[] }
   }
   cuisine: {
     /** time が空欄なら時間は表示しない */

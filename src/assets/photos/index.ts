@@ -15,7 +15,24 @@ import triple from './triple.webp'
 import twin from './twin.webp'
 import vegetables from './vegetables.webp'
 
-export const photos = {
+/** 写真の枠。bath1・bath2 は温泉・お風呂のページ（sitePages に 'onsen' がある宿）だけで使う */
+type PhotoSet = {
+  hero: string
+  exterior: string
+  welcome: string
+  lounge: string
+  room1: string
+  room2: string
+  meal1: string
+  meal2: string
+  food: string
+  spot1: string
+  spot2: string
+  bath1?: string
+  bath2?: string
+}
+
+export const photos: PhotoSet = {
   /** トップの大きな写真・宿泊プランのページの上（外観。木造りの建物と、庭の草花） */
   hero,
   /** 外観・玄関（アクセス・ご利用案内・お知らせのページの上。入口までのアプローチの草花） */

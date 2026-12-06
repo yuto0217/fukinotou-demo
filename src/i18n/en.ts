@@ -15,6 +15,7 @@ export const en: Content = {
   nav: {
     home: 'Home',
     rooms: 'Rooms',
+    onsen: 'Hot Springs',
     cuisine: 'Dining',
     facilities: 'Facilities',
     plans: 'Plans',
@@ -28,6 +29,7 @@ export const en: Content = {
       title: 'Rooms',
       lead: 'Western-style rooms with twin, triple and four beds. The building is non-smoking and the rooms have floor heating.',
     },
+    onsen: { title: 'Hot Springs', lead: '' },
     cuisine: { title: 'Dining', lead: 'Meals made with highland vegetables grown in Hara Village.' },
     facilities: {
       title: 'Facilities',
@@ -63,7 +65,7 @@ export const en: Content = {
   about: {
     concept: {
       body: [
-        'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. Our lounge has picture books, manga and a tea set, so you can relax just as you would at home.',
+        'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. Our lounge has picture books, manga and a tea set, so you can relax just as you would at home. We welcome only a small number of guests and groups at a time.',
       ],
     },
     story: {
