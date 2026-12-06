@@ -65,19 +65,19 @@ export const en: Content = {
   about: {
     sections: [
       {
-        title: 'A small wooden pension at the foot of Yatsugatake',
+        title: 'Stay in a small wooden pension at the foot of Yatsugatake',
         body: [
           'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. We welcome only a small number of guests and groups at a time.',
         ],
       },
       {
-        title: 'A lounge where you can relax as if at home',
+        title: 'Relax in the lounge, just as you would at home',
         body: [
           'Our lounge has picture books, manga and a tea set, so you can relax just as you would at home. We are happy to recommend places to eat and see nearby. We hope to make your stay one you will want to come back to.',
         ],
       },
       {
-        title: 'Breakfast made with Hara Village vegetables',
+        title: 'Enjoy a breakfast of Hara Village vegetables',
         body: [
           'Hara Village grows highland vegetables, and its summer celery harvest is the largest in Japan. For breakfast, we serve dishes made with highland vegetables grown in the village.',
         ],
