@@ -8,12 +8,14 @@ import type { RoomType } from '../booking/rules'
 /**
  * 宿のサイトに置けるページ（トップと予約ページ以外）。
  * onsen（温泉・お風呂）は、温泉や特色のあるお風呂がある宿だけ sitePages に入れる（文章は Content の onsen）
+ * facilities は館内（共用の設備）、experience は過ごし方（宿での体験・季節の楽しみ）。別のタブ・ページにする
  */
 export type SitePage =
   | 'rooms'
   | 'onsen'
   | 'cuisine'
   | 'facilities'
+  | 'experience'
   | 'plans'
   | 'access'
   | 'sightseeing'
@@ -28,6 +30,7 @@ export const sitePages: readonly SitePage[] = [
   'rooms',
   'cuisine',
   'facilities',
+  'experience',
   'plans',
   'access',
   'sightseeing',
@@ -107,11 +110,15 @@ export interface Content {
     menu: { heading: string; note: string; items: string[] }
     allergy: { heading: string; text: string }
   }
+  /** 館内（共用の設備） */
   facilities: {
     /** hours が空欄なら時間は表示しない。写真があるのは前から順に（StayPages.tsx） */
     items: { name: string; hours: string; text: string }[]
-    /** 季節の楽しみ（note は季節など） */
-    activities: { heading: string; items: { name: string; text: string; note: string }[] }
+  }
+  /** 過ごし方（宿での体験・季節の楽しみ）。見出しつきのまとまりを並べる。note は季節・時間・料金など（空欄なら出さない） */
+  experience: {
+    /** kicker は見出しの上の小さな英字（STAY・SEASONS など） */
+    groups: { kicker: string; heading: string; items: { name: string; text: string; note: string }[] }[]
   }
   plans: {
     note: string

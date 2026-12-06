@@ -13,7 +13,7 @@ import { NewsSection } from './NewsPage'
 
 /**
  * 各ページへの入口のカード（写真と、写真のどこを見せるか）。
- * sitePages にあるページだけを前から6枚（温泉の宿は温泉のカードが入り、ご利用案内のカードが外れる）
+ * sitePages にあるページだけを前から6枚（ふつうはアクセス・ご利用案内のカードが外れる。温泉の宿は温泉のカードが入り、周辺観光も外れる）
  */
 const cards: { page: SitePage; image: string; position?: string }[] = (
   [
@@ -21,6 +21,7 @@ const cards: { page: SitePage; image: string; position?: string }[] = (
     { page: 'onsen', image: P.bath1 ?? P.hero },
     { page: 'cuisine', image: P.meal1 },
     { page: 'facilities', image: P.lounge },
+    { page: 'experience', image: P.spot2 },
     { page: 'sightseeing', image: P.spot1 },
     { page: 'access', image: P.exterior },
     { page: 'guide', image: P.meal2 },

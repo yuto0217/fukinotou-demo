@@ -6,7 +6,7 @@ import { languages, pagePath, sitePages, type LangCode, type PageKind } from './
 import { AccessPage, GuidePageView, PlansPage, SightseeingPage } from './pages/GuidePages'
 import { HomePage } from './pages/HomePage'
 import { NewsPage } from './pages/NewsPage'
-import { CuisinePage, FacilitiesPage, OnsenPage, RoomsPage } from './pages/StayPages'
+import { CuisinePage, ExperiencePage, FacilitiesPage, OnsenPage, RoomsPage } from './pages/StayPages'
 import { ReservePage } from './ReservePage'
 import './index.css'
 
@@ -20,6 +20,7 @@ const pages: Record<PageKind, (props: { lang: LangCode }) => ReactElement | null
   onsen: OnsenPage,
   cuisine: CuisinePage,
   facilities: FacilitiesPage,
+  experience: ExperiencePage,
   plans: PlansPage,
   access: AccessPage,
   sightseeing: SightseeingPage,

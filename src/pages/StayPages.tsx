@@ -206,7 +206,7 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
   )
 }
 
-/* ---------- 館内・過ごし方 ---------- */
+/* ---------- 館内（共用の設備） ---------- */
 
 export function FacilitiesPage({ lang }: { lang: LangCode }) {
   const f = contents[lang].facilities
@@ -233,20 +233,39 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
           ))}
         </ul>
       </Block>
-      <Block kicker="SEASONS" title={f.activities.heading} tone="tint" wide>
-        <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
-          {f.activities.items.map((item, i) => (
-            <li key={item.name}>
-              {/* 写真は前から2つ（spot1・spot2）。3つ目からは文章だけ */}
-              <PhotoCard image={[P.spot1, P.spot2][i]}>
-                <h3 className="font-serif text-lg">{item.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                <p className="mt-4 text-xs font-bold text-primary">{item.note}</p>
-              </PhotoCard>
-            </li>
-          ))}
-        </ul>
-      </Block>
+    </StayPage>
+  )
+}
+
+/* ---------- 過ごし方（宿での体験・季節の楽しみ） ---------- */
+
+/** 過ごし方の写真（experience.groups の並び順に、まとまりごとの前からの写真。undefined の項目は写真なし） */
+const experiencePhotos: (string | undefined)[][] = [
+  [P.lounge, P.exterior, P.spot1],
+  [undefined, P.spot2],
+]
+
+export function ExperiencePage({ lang }: { lang: LangCode }) {
+  const e = contents[lang].experience
+  return (
+    <StayPage lang={lang} page="experience" kicker="EXPERIENCE" image={P.spot1}>
+      {e.groups.map((group, g) => (
+        <Block key={group.heading} kicker={group.kicker} title={group.heading} wide>
+          <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
+            {group.items.map((item, i) => (
+              <li key={item.name}>
+                <Reveal className="h-full">
+                  <PhotoCard image={experiencePhotos[g]?.[i]}>
+                    <h3 className="font-serif text-lg">{item.name}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                    {item.note && <p className="mt-4 text-xs font-bold text-primary">{item.note}</p>}
+                  </PhotoCard>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ))}
     </StayPage>
   )
 }
