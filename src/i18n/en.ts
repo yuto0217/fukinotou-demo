@@ -18,7 +18,6 @@ export const en: Content = {
     onsen: 'Hot Springs',
     cuisine: 'Dining',
     facilities: 'Facilities',
-    experience: 'Things to do',
     plans: 'Plans',
     access: 'Access',
     sightseeing: 'Sightseeing',
@@ -35,10 +34,6 @@ export const en: Content = {
     facilities: {
       title: 'Facilities',
       lead: 'Our lounge, dining room, baths and more.',
-    },
-    experience: {
-      title: 'Things to do',
-      lead: 'What to enjoy in Hara Village each season.',
     },
     plans: { title: 'Plans', lead: '' },
     access: {
@@ -189,52 +184,6 @@ export const en: Content = {
       { name: 'Guest refrigerator', hours: '', text: 'In the 1st-floor hallway.' },
     ],
   },
-  experience: {
-    groups: [
-      {
-        kicker: 'STAY',
-        heading: 'Time at the inn',
-        items: [
-          {
-            name: 'Read in the lounge',
-            text: 'Our lounge with a fireplace has picture books, manga and a tea set. Take it easy, just as you would at home.',
-            note: '',
-          },
-          {
-            name: 'Ask us about places nearby',
-            text: 'We are happy to recommend places to eat and see nearby. Just ask.',
-            note: '',
-          },
-          {
-            name: 'Walk to the Nature and Culture Park',
-            text: 'Yatsugatake Nature and Culture Park is a two-minute walk from the inn, with a lawn, putter golf and a restaurant.',
-            note: '2-min walk',
-          },
-        ],
-      },
-      {
-        kicker: 'SEASONS',
-        heading: 'Seasonal fun',
-        items: [
-          {
-            name: 'Summer events',
-            text: 'Hara Village holds summer events such as the Highland Morning Market, a starlight film festival and the Yatsugatake Craft Market.',
-            note: 'Summer',
-          },
-          {
-            name: 'Autumn leaves',
-            text: 'Maples and larches turn red and gold, including around Maruyachi Lake.',
-            note: 'Autumn',
-          },
-          {
-            name: 'Skiing',
-            text: 'Fujimi Panorama Resort and Fujimi Kogen Resort are about 15–20 minutes away by car.',
-            note: 'Winter',
-          },
-        ],
-      },
-    ],
-  },
   plans: {
     note: 'Prices are per adult per night, tax included. For children’s rates and single occupancy, see Information. Accommodation tax (200 yen per person per night) is charged separately.',
     perPerson: 'Per adult',
@@ -265,7 +214,7 @@ export const en: Content = {
       {
         name: 'Yatsugatake Nature and Culture Park',
         distance: '2 min walk',
-        text: 'A lawn, putter golf and a restaurant.',
+        text: 'A lawn, putter golf and a restaurant. In summer it hosts the Yatsugatake Craft Market and a starlight film festival.',
       },
       {
         name: 'Maruyachi Lake',
@@ -275,6 +224,7 @@ export const en: Content = {
       { name: 'Tateshina Jiyu Noen', distance: '5 min by car', text: '' },
       { name: 'Fujimi Panorama Resort / Mt. Nyukasa', distance: '20 min by car', text: 'Take the gondola up to the Nyukasa marshland and Mt. Nyukasa. A ski resort in winter.' },
       { name: 'Yatsugatake Farm flower fields "Yatsu Garden"', distance: '', text: 'Flower fields opened in early summer 2025 (closed in winter).' },
+      { name: 'Hara Highland Morning Market', distance: '', text: 'Held on summer mornings (about 6:30–8:00) at the First Pension Village market square.' },
     ],
     course: {
       heading: 'More places nearby',

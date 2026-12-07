@@ -1,5 +1,5 @@
 /**
- * 宿の中身を紹介するページ：客室・温泉・お料理・館内と過ごし方（宿のコンセプトなどはトップの WELCOME）
+ * 宿の中身を紹介するページ：客室・温泉・お料理・館内施設（宿のコンセプトなどはトップの WELCOME）
  * 温泉のない宿は、温泉のページを sitePages に入れず、お風呂は館内のページで案内する
  * 文章は src/i18n/ の各言語のファイル。写真は AI で生成したイメージ（本物が届いたら差し替える）
  */
@@ -206,7 +206,7 @@ export function CuisinePage({ lang }: { lang: LangCode }) {
   )
 }
 
-/* ---------- 館内（共用の設備） ---------- */
+/* ---------- 館内施設（共用の設備） ---------- */
 
 export function FacilitiesPage({ lang }: { lang: LangCode }) {
   const f = contents[lang].facilities
@@ -233,39 +233,6 @@ export function FacilitiesPage({ lang }: { lang: LangCode }) {
           ))}
         </ul>
       </Block>
-    </StayPage>
-  )
-}
-
-/* ---------- 過ごし方（宿での体験・季節の楽しみ） ---------- */
-
-/** 過ごし方の写真（experience.groups の並び順に、まとまりごとの前からの写真。undefined の項目は写真なし） */
-const experiencePhotos: (string | undefined)[][] = [
-  [P.lounge, P.exterior, P.spot1],
-  [undefined, P.spot2],
-]
-
-export function ExperiencePage({ lang }: { lang: LangCode }) {
-  const e = contents[lang].experience
-  return (
-    <StayPage lang={lang} page="experience" kicker="EXPERIENCE" image={P.spot1}>
-      {e.groups.map((group, g) => (
-        <Block key={group.heading} kicker={group.kicker} title={group.heading} wide>
-          <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
-            {group.items.map((item, i) => (
-              <li key={item.name}>
-                <Reveal className="h-full">
-                  <PhotoCard image={experiencePhotos[g]?.[i]}>
-                    <h3 className="font-serif text-lg">{item.name}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                    {item.note && <p className="mt-4 text-xs font-bold text-primary">{item.note}</p>}
-                  </PhotoCard>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </Block>
-      ))}
     </StayPage>
   )
 }

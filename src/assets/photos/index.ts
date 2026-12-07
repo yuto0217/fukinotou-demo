@@ -39,7 +39,7 @@ export const photos: PhotoSet = {
   exterior: entrance,
   /** トップの WELCOME の写真（談話室） */
   welcome: lounge,
-  /** 館内（館内・過ごし方のページの上と1つ目のカード。暖炉・絵本とマンガの本棚・お茶のセット） */
+  /** 館内（館内施設のページの上と1つ目のカード。暖炉・絵本とマンガの本棚・お茶のセット） */
   lounge,
   /** 客室（1つ目の部屋・トップの客室のカード。ツイン） */
   room1: twin,
