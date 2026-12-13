@@ -100,7 +100,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
           <ol className="mt-12 space-y-16 md:mt-16 md:space-y-24">
             {a.sections.map((sec, i) => (
               <li key={sec.title}>
-                <MediaRow image={welcomePhotos[i % welcomePhotos.length]} reverse={i % 2 === 1}>
+                <MediaRow image={welcomePhotos[i % welcomePhotos.length]} reverse={i % 2 === 1} wideText>
                   <h3 className="font-serif text-xl leading-relaxed font-medium md:text-2xl">
                     {/* 読点のあとでだけ改行する */}
                     {sec.title.split(/(?<=、)/).map((phrase) => (
