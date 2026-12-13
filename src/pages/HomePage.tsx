@@ -75,8 +75,13 @@ export function HomePage({ lang }: { lang: LangCode }) {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:text-base">
-            <KeepWords text={t.home.lead} />
+          {/* 広い画面では横いっぱい近くまで使い、1文の途中では折り返さない（文ごとに inline-block） */}
+          <p className="mt-6 max-w-md text-sm leading-loose text-ink-foreground/90 md:max-w-3xl md:text-base">
+            {t.home.lead.split(/(?<=[。.])\s*/).map((sentence, i) => (
+              <span key={i} className="md:inline-block">
+                <KeepWords text={sentence} />
+              </span>
+            ))}
           </p>
         </div>
       </section>
