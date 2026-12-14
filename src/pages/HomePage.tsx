@@ -95,7 +95,7 @@ export function HomePage({ lang }: { lang: LangCode }) {
       <section id="about" className="scroll-mt-32 overflow-x-clip px-5 pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <Heading kicker="WELCOME" title={t.home.introHeading} />
+            <Heading kicker="WELCOME" title={t.home.introHeading} fit />
           </Reveal>
           <ol className="mt-12 space-y-16 md:mt-16 md:space-y-24">
             {a.sections.map((sec, i) => (

@@ -34,6 +34,7 @@ export function Heading({
   align = 'center',
   tone = 'light',
   as: Tag = 'h2',
+  fit = false,
 }: {
   kicker: string
   title: string
@@ -42,6 +43,8 @@ export function Heading({
   tone?: 'light' | 'dark'
   /** ページの一番上の見出しのときは h1 */
   as?: 'h1' | 'h2'
+  /** スマホでは折り返さず、文字を小さくして1行に収める（FitLine） */
+  fit?: boolean
 }) {
   const center = align === 'center'
   return (
@@ -49,11 +52,15 @@ export function Heading({
       <p className="kicker">{kicker}</p>
       <Tag className="mt-3 font-serif text-2xl leading-relaxed font-medium md:text-3xl">
         {/* 「、」の後でだけ折り返し、言葉の途中で改行しない（1つの区切りが1行より長いときは、その中で折り返す） */}
-        {title.split(/(?<=、)/).map((part, i) => (
-          <span key={i} className="inline-block">
-            {part}
-          </span>
-        ))}
+        {fit ? (
+          <FitLine text={title} max="1.5rem" />
+        ) : (
+          title.split(/(?<=、)/).map((part, i) => (
+            <span key={i} className="inline-block">
+              {part}
+            </span>
+          ))
+        )}
       </Tag>
       <span aria-hidden="true" className={`heading-rule mt-5 block h-px w-12 bg-current ${center ? 'mx-auto' : ''}`} />
       {lead && (
