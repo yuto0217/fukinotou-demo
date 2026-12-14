@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type SVGProps } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type SVGProps } from 'react'
 
 /** スクロールして画面に入ったら、ふわっと表示する（動きを減らす設定のときは CSS 側で止める） */
 export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -62,7 +62,16 @@ export function Heading({
             tone === 'dark' ? 'text-ink-foreground/80' : 'text-muted-foreground'
           }`}
         >
-          <KeepWords text={lead} />
+          {/* 日本語は「、」「。」の後でだけ折り返し、言葉の途中で改行しない（英語は普通に折り返す） */}
+          {/\s/.test(lead) ? (
+            <KeepWords text={lead} />
+          ) : (
+            lead.split(/(?<=[、。])/).map((part, i) => (
+              <span key={i} className="inline-block">
+                <KeepWords text={part} />
+              </span>
+            ))
+          )}
         </p>
       )}
     </div>
@@ -147,5 +156,24 @@ export function KeepWords({ text }: { text: string }) {
         ),
       )}
     </>
+  )
+}
+
+/**
+ * スマホで1行に収める見出し（WELCOME の小見出しなど）。
+ * 日本語（空白のない文）は、スマホ（md 未満）では折り返さず、文字数に合わせて文字を小さくして1行に収める（`.fit-line`、src/index.css）。
+ * 広い画面と英語（空白のある文）は、「、」の後でだけ折り返し、言葉の途中では改行しない。
+ */
+export function FitLine({ text, max = '1.25rem' }: { text: string; max?: string }) {
+  const phrases = text.split(/(?<=、)/).map((phrase) => (
+    <span key={phrase} className="inline-block">
+      <KeepWords text={phrase} />
+    </span>
+  ))
+  if (/\s/.test(text)) return <>{phrases}</>
+  return (
+    <span className="fit-line" style={{ '--fit-n': [...text].length, '--fit-max': max } as CSSProperties}>
+      {phrases}
+    </span>
   )
 }

@@ -5,7 +5,7 @@ import { formatYen } from '../booking/client'
 import { pick } from '../booking/content'
 import { usePlans } from '../booking/useContent'
 import { SiteFrame } from '../components/SiteFrame'
-import { Heading, Icon, Reveal, KeepWords } from '../components/ui'
+import { Heading, Icon, Reveal, KeepWords, FitLine } from '../components/ui'
 import { contents, languages, pagePath, sitePages, type LangCode, type SitePage } from '../i18n'
 import { type Content } from '../i18n/types'
 import { MediaRow } from './parts'
@@ -102,12 +102,8 @@ export function HomePage({ lang }: { lang: LangCode }) {
               <li key={sec.title}>
                 <MediaRow image={welcomePhotos[i % welcomePhotos.length]} reverse={i % 2 === 1} wideText>
                   <h3 className="font-serif text-xl leading-relaxed font-medium md:text-2xl">
-                    {/* 読点のあとでだけ改行する */}
-                    {sec.title.split(/(?<=、)/).map((phrase) => (
-                      <span key={phrase} className="inline-block">
-                        <KeepWords text={phrase} />
-                      </span>
-                    ))}
+                    {/* スマホでは1行に収め、広い画面では読点のあとでだけ改行する */}
+                    <FitLine text={sec.title} />
                   </h3>
                   <div className="mt-4 space-y-4 text-sm leading-loose text-muted-foreground md:text-base">
                     {sec.body.map((p) => (

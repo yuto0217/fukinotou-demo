@@ -57,9 +57,9 @@ export const en: Content = {
     more: 'Learn more',
   },
   home: {
-    title: ['At the foot of Yatsugatake,', 'a relaxing wooden inn.'],
+    title: ['On the Yatsugatake plateau,', 'wrapped in the warmth of wood.'],
     lead: 'A pension in the Hara Village pension village, on a gently sloping plateau 1,200–1,300 m up at the foot of the Yatsugatake Mountains.',
-    introHeading: 'Yatsugatake nature, the warmth of wood, and highland vegetables',
+    introHeading: 'Enjoy Yatsugatake nature and highland vegetables',
     cardsHeading: 'Discover Pension Fukinotou',
   },
   about: {
@@ -85,7 +85,7 @@ export const en: Content = {
     ],
     local: {
       heading: 'Yatsugatake and Hara Village',
-      lead: 'A summer morning market of fresh highland vegetables, a lawn two minutes’ walk from the inn, and autumn colours at Maruyachi Lake with the Yatsugatake Mountains beyond: each season brings its own way to enjoy Hara Village.',
+      lead: 'A summer morning market of highland vegetables, a lawn two minutes’ walk away and autumn colours at Maruyachi Lake: enjoy Hara Village through the seasons.',
       items: [
         {
           title: 'Hara Highland Morning Market',
