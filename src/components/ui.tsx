@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type SVGProps } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type SVGProps } from 'react'
 
 /** スクロールして画面に入ったら、ふわっと表示する（動きを減らす設定のときは CSS 側で止める） */
 export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -34,7 +34,6 @@ export function Heading({
   align = 'center',
   tone = 'light',
   as: Tag = 'h2',
-  fit = false,
 }: {
   kicker: string
   title: string
@@ -43,24 +42,13 @@ export function Heading({
   tone?: 'light' | 'dark'
   /** ページの一番上の見出しのときは h1 */
   as?: 'h1' | 'h2'
-  /** スマホでは折り返さず、文字を小さくして1行に収める（FitLine） */
-  fit?: boolean
 }) {
   const center = align === 'center'
   return (
     <div className={`${center ? 'text-center' : ''} ${tone === 'dark' ? 'on-dark' : ''}`}>
       <p className="kicker">{kicker}</p>
       <Tag className="mt-3 font-serif text-2xl leading-relaxed font-medium md:text-3xl">
-        {/* 「、」の後でだけ折り返し、言葉の途中で改行しない（1つの区切りが1行より長いときは、その中で折り返す） */}
-        {fit ? (
-          <FitLine text={title} max="1.5rem" />
-        ) : (
-          title.split(/(?<=、)/).map((part, i) => (
-            <span key={i} className="inline-block">
-              {part}
-            </span>
-          ))
-        )}
+        <Phrases text={title} />
       </Tag>
       <span aria-hidden="true" className={`heading-rule mt-5 block h-px w-12 bg-current ${center ? 'mx-auto' : ''}`} />
       {lead && (
@@ -69,16 +57,7 @@ export function Heading({
             tone === 'dark' ? 'text-ink-foreground/80' : 'text-muted-foreground'
           }`}
         >
-          {/* 日本語は「、」「。」の後でだけ折り返し、言葉の途中で改行しない（英語は普通に折り返す） */}
-          {/\s/.test(lead) ? (
-            <KeepWords text={lead} />
-          ) : (
-            lead.split(/(?<=[、。])/).map((part, i) => (
-              <span key={i} className="inline-block">
-                <KeepWords text={part} />
-              </span>
-            ))
-          )}
+          <KeepWords text={lead} />
         </p>
       )}
     </div>
@@ -105,6 +84,13 @@ const iconPaths = {
       <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
     </>
   ),
+  moon: <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z" />,
+  search: (
+    <>
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </>
+  ),
   globe: (
     <>
       <circle cx="12" cy="12" r="10" />
@@ -112,6 +98,8 @@ const iconPaths = {
     </>
   ),
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M18 6 6 18M6 6l12 12" />,
   phone: (
     <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
   ),
@@ -167,20 +155,41 @@ export function KeepWords({ text }: { text: string }) {
 }
 
 /**
- * スマホで1行に収める見出し（WELCOME の小見出しなど）。
- * 日本語（空白のない文）は、スマホ（md 未満）では折り返さず、文字数に合わせて文字を小さくして1行に収める（`.fit-line`、src/index.css）。
- * 広い画面と英語（空白のある文）は、「、」の後でだけ折り返し、言葉の途中では改行しない。
+ * 日本語の文を文節のまとまりで折り返す（文節の途中で改行しない）。
+ * Intl.Segmenter で単語に分け、ひらがなで始まる語は前の語につなげ、読点・句点の後と、漢字・カタカナ・かぎかっこで始まる語の前だけで改行できるようにする。
+ * 英語など空白のある文や、Intl.Segmenter のないブラウザは KeepWords のまま。
  */
-export function FitLine({ text, max = '1.25rem' }: { text: string; max?: string }) {
-  const phrases = text.split(/(?<=、)/).map((phrase) => (
-    <span key={phrase} className="inline-block">
-      <KeepWords text={phrase} />
-    </span>
-  ))
-  if (/\s/.test(text)) return <>{phrases}</>
+export function Phrases({ text }: { text: string }) {
+  // 日本語を含まない文（英語）と、Intl.Segmenter のないブラウザは KeepWords のまま
+  if (!/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(text) || typeof Intl === 'undefined' || !('Segmenter' in Intl)) return <KeepWords text={text} />
+  const chunks: string[] = []
+  for (const { segment } of new Intl.Segmenter('ja', { granularity: 'word' }).segment(text)) {
+    const prev = chunks[chunks.length - 1]
+    const last = prev?.slice(-1) ?? ''
+    const first = segment.charAt(0)
+    const startsWord = /[\p{Script=Han}\p{Script=Katakana}「『（]/u.test(first)
+    const sameScript =
+      (/\p{Script=Han}/u.test(last) && /\p{Script=Han}/u.test(first)) ||
+      (/[\p{Script=Katakana}ー]/u.test(last) && /[\p{Script=Katakana}ー]/u.test(first))
+    // 「バス・トイレ」「猫・小動物」のような短い語の並びは、中黒の後で切らない
+    const shortAfterDot = last === '・' && segment.length <= 4
+    // 「8,800円」「約15分」のように、数字の後の単位では切らない
+    const afterNumber = /[0-9０-９]/.test(last)
+    // 「ファミリー風呂」「ロフト付き」のように、カタカナの後の短い漢字の語では切らない
+    const shortHanAfterKana = /[\p{Script=Katakana}ー]/u.test(last) && /\p{Script=Han}/u.test(first) && segment.length <= 2
+    const canBreak =
+      prev !== undefined && (/[、。」』）]/.test(last) ? !/^[、。」』）]/.test(segment) : startsWord && !sameScript && !shortAfterDot && !afterNumber && !shortHanAfterKana && !/[「『（おご]/.test(last))
+    if (prev === undefined || canBreak) chunks.push(segment)
+    else chunks[chunks.length - 1] = prev + segment
+  }
   return (
-    <span className="fit-line" style={{ '--fit-n': [...text].length, '--fit-max': max } as CSSProperties}>
-      {phrases}
+    <span style={{ wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>
+      {chunks.map((c, i) => (
+        <span key={i}>
+          {i > 0 && <wbr />}
+          {c}
+        </span>
+      ))}
     </span>
   )
 }

@@ -11,97 +11,91 @@ export const en: Content = {
     notice: 'This website is a sample created for a proposal.',
   },
   innName: 'Pension Fukinotou',
-  area: 'HARA, YATSUGATAKE',
+  area: 'HARA · YATSUGATAKE',
   nav: {
     home: 'Home',
-    rooms: 'Rooms',
-    onsen: 'Hot Springs',
     cuisine: 'Dining',
-    facilities: 'Facilities',
+    rooms: 'Rooms',
     plans: 'Plans',
-    access: 'Access',
-    sightseeing: 'Sightseeing',
-    guide: 'Information',
-    news: 'News',
+    facilities: 'Facilities',
+    onsen: 'Hot springs',
+    sightseeing: 'Explore',
+    guide: 'Before booking',
+    access: 'Getting here',
+    faq: 'Q&A',
+    story: 'Concept',
+    news: 'Journal',
   },
   pages: {
-    rooms: {
-      title: 'Rooms',
-      lead: 'Western-style rooms with twin, triple and four beds. The building is non-smoking and the rooms have floor heating.',
-    },
-    onsen: { title: 'Hot Springs', lead: '' },
-    cuisine: { title: 'Dining', lead: 'Meals made with highland vegetables grown in Hara Village.' },
-    facilities: {
-      title: 'Facilities',
-      lead: 'Our lounge, dining room, baths and more.',
-    },
+    cuisine: { title: 'Dining', lead: 'For breakfast, we serve dishes made with highland vegetables grown in Hara Village. As a rule, we do not serve dinner.' },
+    rooms: { title: 'Rooms', lead: 'We have four rooms, all Western-style. The building is non-smoking and the rooms have floor heating.' },
     plans: { title: 'Plans', lead: '' },
-    access: {
-      title: 'Access',
-      lead: 'About 15 minutes from Suwa-Minami IC on the Chuo Expressway, or about 25 minutes by taxi from JR Chino Station.',
-    },
-    sightseeing: {
-      title: 'Sightseeing',
-      lead: 'Yatsugatake Nature and Culture Park is a two-minute walk away. Here are places to visit around Hara Village.',
-    },
-    guide: {
-      title: 'Information & FAQ',
-      lead: 'Check-in and check-out, payment, cancellation, children’s rates and more.',
-    },
-    news: { title: 'News', lead: 'News from the inn.' },
+    facilities: { title: 'Facilities', lead: 'A lounge with a fireplace, a dining room and shared baths.' },
+    onsen: { title: 'Hot springs', lead: '' },
+    sightseeing: { title: 'Explore the area', lead: 'Yatsugatake Nature and Culture Park is a two-minute walk away. Here are the places we often recommend.' },
+    guide: { title: 'Before booking', lead: 'A few things we would like you to know before you book, so your stay goes smoothly.' },
+    access: { title: 'Getting here', lead: 'About 15 minutes from Suwa-Minami IC on the Chuo Expressway, or about 25 minutes by taxi from JR Chino Station.' },
+    faq: { title: 'Q&A', lead: 'Frequently asked questions. Please call us with anything else.' },
+    story: { title: 'Concept', lead: 'The story of a small pension in Hara Village since 1981.' },
+    news: { title: 'Journal', lead: 'News and seasonal notes from the inn.' },
   },
   ui: {
     menu: 'Menu',
     skip: 'Skip to content',
     reserveCta: 'Check availability',
     more: 'Learn more',
+    roomCta: 'Check this room',
+    call: 'Call',
   },
   home: {
     title: ['On the Yatsugatake plateau,', 'wrapped in the warmth of wood.'],
-    lead: 'A pension in the Hara Village pension village, on a gently sloping plateau 1,200–1,300 m up at the foot of the Yatsugatake Mountains.',
-    introHeading: 'Enjoy Yatsugatake nature and highland vegetables',
-    cardsHeading: 'Discover Pension Fukinotou',
-  },
-  about: {
-    sections: [
-      {
-        title: 'Stay in a small wooden pension at the foot of Yatsugatake',
-        body: [
-          'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. We welcome only a small number of guests and groups at a time.',
-        ],
-      },
-      {
-        title: 'Relax in the lounge, just as you would at home',
-        body: [
-          'Our lounge has picture books, manga and a tea set, so you can relax just as you would at home. We are happy to recommend places to eat and see nearby. We hope to make your stay one you will want to come back to.',
-        ],
-      },
-      {
-        title: 'Enjoy a breakfast of Hara Village vegetables',
-        body: [
-          'Hara Village grows highland vegetables, and its summer celery harvest is the largest in Japan. For breakfast, we serve dishes made with highland vegetables grown in the village.',
-        ],
-      },
-    ],
-    local: {
-      heading: 'Yatsugatake and Hara Village',
-      lead: 'A summer morning market of highland vegetables, a lawn two minutes’ walk away and autumn colours at Maruyachi Lake: enjoy Hara Village through the seasons.',
-      items: [
-        {
-          title: 'Hara Highland Morning Market',
-          text: 'Held on summer mornings (about 6:30–8:00) at the First Pension Village market square, with summer vegetables and more from farms at the foot of Yatsugatake.',
-        },
-        {
-          title: 'Yatsugatake Nature and Culture Park',
-          text: 'A two-minute walk from the inn, with a lawn, putter golf and a restaurant.',
-        },
-        {
-          title: 'Maruyachi Lake',
-          text: 'A lake just below the park. In autumn, the maples and larches turn red and gold.',
-        },
+    message: {
+      heading: 'A small wooden inn\nat the foot of Yatsugatake',
+      body: [
+        'Fukinotou is a small pension built of square cedar logs, welcoming guests in Hara Village at the foot of Yatsugatake since 1981. We welcome only a small number of guests and groups at a time.',
+        'We are happy to recommend places to eat and see nearby. We hope to make your stay one you will want to come back to.',
+      ],
+      signature: '',
+    },
+    cards: {
+      cuisine: 'For breakfast, we serve dishes made with highland vegetables grown in Hara Village.',
+      rooms: 'Four Western-style rooms with twin, triple and four beds, all with floor heating.',
+      facilities: 'Our lounge with a fireplace has picture books, manga and a tea set.',
+      sightseeing: 'Yatsugatake Nature and Culture Park is a two-minute walk away. In summer, there is a morning market.',
+      guide: 'Shared toilets and baths, and more: things to know before you book.',
+      access: 'About 15 minutes from Suwa-Minami IC. Free parking for 8 cars.',
+      story: 'The story of a small pension in Hara Village since 1981.',
+    },
+    location: {
+      heading: 'Hara Village, at the foot of Yatsugatake',
+      rows: [
+        { label: 'From Suwa-Minami IC (by car)', value: 'About 15 min' },
+        { label: 'From JR Chino Station (by taxi)', value: 'About 25 min' },
+        { label: 'To Yatsugatake Nature and Culture Park', value: '2 min walk' },
       ],
     },
   },
+  story: {
+    chapters: [
+      {
+        title: 'A small inn of cedar logs',
+        body: ['Fukinotou has welcomed guests in Hara Village at the foot of Yatsugatake since 1981. The building is made of square cedar logs, and we welcome only a small number of guests at a time.'],
+      },
+      {
+        title: 'A lounge that feels like home',
+        body: ['Our lounge has a fireplace, picture books, manga and a tea set. Please relax just as you would at home.'],
+      },
+      {
+        title: 'Hara Village vegetables',
+        body: ['Hara Village grows highland vegetables, and its summer celery harvest is the largest in Japan. For breakfast, we serve dishes made with vegetables grown in the village.'],
+      },
+      {
+        title: 'Yatsugatake and Hara Village',
+        body: ['On summer mornings, the Hara Highland Morning Market is held near the inn. Yatsugatake Nature and Culture Park, two minutes away, and Maruyachi Lake with its autumn colours let you enjoy every season.'],
+      },
+    ],
+  },
+
   rooms: {
     labels: { size: 'Size', beds: 'Beds', capacity: 'Capacity', view: 'View', facilities: 'Facilities' },
     priceFrom: 'From {price} per adult',
@@ -140,6 +134,12 @@ export const en: Content = {
     },
   },
   cuisine: {
+    promises: [
+      'We use highland vegetables grown in Hara Village',
+      'Breakfast is served in the dining room',
+      'For children, we serve smaller portions of the adult menu',
+      'Please tell us about food allergies before you book',
+    ],
     meals: [
       {
         name: 'Breakfast',
@@ -259,31 +259,51 @@ export const en: Content = {
       ],
       note: 'This is the policy for bookings via Rakuten Travel. For direct bookings, please contact us.',
     },
-    faq: {
-      heading: 'Frequently asked questions',
-      items: [
-        {
-          q: 'What are the rates for children?',
-          a: 'With dinner and breakfast: elementary school children (adult meals) 8,000 yen, younger elementary children (children’s meals) 7,000 yen, preschoolers 6,000 yen, age 3 and under without a bed 3,300 yen, sharing a bed 1,100 yen. Babies who need nothing are free. With breakfast only, from 6,500 yen.',
-        },
-        {
-          q: 'Can I stay alone?',
-          a: 'Yes. For one person in a room: with breakfast, 8,500 yen in summer and 9,000 yen in winter; with dinner and breakfast, 12,500 yen in summer and 13,000 yen in winter.',
-        },
-        {
-          q: 'Can I have dinner?',
-          a: 'As a rule, we offer breakfast only. Please ask us about dinner (we may not always be able to provide it). We can also recommend restaurants nearby.',
-        },
-        {
-          q: 'What should I bring?',
-          a: 'Please bring toiletries, a bath towel and pajamas. Yukata robes (300 yen) and bath towels (for a fee) are also available.',
-        },
-        {
-          q: 'Can I stay on August 15?',
-          a: 'We do not accept bookings from guests planning to attend the Lake Suwa fireworks festival. Fireworks are not allowed in the pension village.',
-        },
-      ],
-    },
+    before: [
+      { title: 'Shared toilets and baths', text: 'Rooms do not have their own toilet or bath. There are two shared baths; they are not hot springs.' },
+      { title: 'As a rule, no dinner', text: 'We usually offer breakfast only. Please ask us about dinner. We can recommend restaurants nearby.' },
+      { title: 'No pets', text: 'We are sorry, but we cannot accept guests with pets.' },
+      { title: 'Bookings on August 15', text: 'We do not accept bookings from guests planning to attend the Lake Suwa fireworks festival.' },
+    ],
+  },
+  faq: {
+    groups: [
+      {
+        heading: 'Stays and rates',
+        items: [
+          {
+            q: 'What are the rates for children?',
+            a: 'With dinner and breakfast: elementary school children (adult meals) 8,000 yen, younger elementary children (children’s meals) 7,000 yen, preschoolers 6,000 yen, age 3 and under without a bed 3,300 yen, sharing a bed 1,100 yen. Babies who need nothing are free. With breakfast only, from 6,500 yen.',
+          },
+          {
+            q: 'Can I stay alone?',
+            a: 'Yes. For one person in a room: with breakfast, 8,500 yen in summer and 9,000 yen in winter; with dinner and breakfast, 12,500 yen in summer and 13,000 yen in winter.',
+          },
+          {
+            q: 'Can I stay on August 15?',
+            a: 'We do not accept bookings from guests planning to attend the Lake Suwa fireworks festival. Fireworks are not allowed in the pension village.',
+          },
+        ],
+      },
+      {
+        heading: 'Meals',
+        items: [
+          {
+            q: 'Can I have dinner?',
+            a: 'As a rule, we offer breakfast only. Please ask us about dinner (we may not always be able to provide it). We can also recommend restaurants nearby.',
+          },
+        ],
+      },
+      {
+        heading: 'What to bring',
+        items: [
+          {
+            q: 'What should I bring?',
+            a: 'Please bring toiletries, a bath towel and pajamas. Yukata robes (300 yen) and bath towels (for a fee) are also available.',
+          },
+        ],
+      },
+    ],
   },
   reserve: {
     heading: 'Reservations & inquiries',
@@ -296,6 +316,7 @@ export const en: Content = {
   },
   news: {
     heading: 'News',
+    lead: 'News and seasonal notes from the inn.',
     more: 'All news',
     empty: 'No news yet.',
     back: 'Back to home',
