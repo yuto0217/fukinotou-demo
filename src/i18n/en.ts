@@ -314,6 +314,23 @@ export const en: Content = {
     online: 'Check availability online',
     onlineNote: 'This is a sample site. Bookings made here are not sent to the inn.',
   },
+  variants: {
+    a: {
+      hero: ['A small wooden inn', 'below Yatsugatake.'],
+      concept: 'Enjoy highland vegetables and the glow of the fireplace, and take your time in Hara Village.',
+      points: [
+        { title: 'A cedar-log inn', body: 'A small wooden pension in Hara Village since 1981.' },
+        { title: 'Highland vegetables', body: 'Breakfast is made with vegetables grown in Hara Village.' },
+        { title: '2 minutes to the park', body: 'Lawns, a lake and the summer morning market are close by.' },
+      ],
+    },
+    b: {
+      hero: 'In the Yatsugatake highlands',
+      intro:
+        'Hara Village lies at the foot of Yatsugatake, over 1,200 m above sea level. Our small inn, built of cedar logs, has a fireplace lounge where you can relax as if at home. In the morning, we serve vegetables grown on this land.',
+      closing: 'Relax in the quiet of the highlands.',
+    },
+  },
   news: {
     heading: 'News',
     lead: 'News and seasonal notes from the inn.',
