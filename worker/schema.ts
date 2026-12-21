@@ -44,6 +44,13 @@ const statements = [
     ('dinner', 'western', 9900, '1泊2食付き', 'Dinner and breakfast',
       '夕食付きは、ご相談のうえでお受けしています（お受けできない場合もございます）。料金は2名以上で1室をご利用の場合の大人1名の料金です。',
       'Dinner is available by arrangement only and may not always be possible. The price is per adult when two or more guests share a room.', 20)`,
+  // 2026年12月21日のレビューで直した（すでに入っている見本のプランにも効くよう、元の文のままのときだけ書き換える）
+  // 朝食付きの説明を、プラン名の言い直しでない文にする
+  `UPDATE plans SET desc_ja = '原村の高原野菜を使った朝食が付きます。料金は、2名以上で1室をご利用の場合の、大人1名あたりです。',
+    desc_en = 'Breakfast made with Hara Village highland vegetables. The price is per adult when two or more guests share a room.'
+    WHERE id = 'breakfast' AND desc_ja = '朝食付きのプランです。料金は2名以上で1室をご利用の場合の大人1名の料金です。'`,
+  // 夕食は「ご相談」（受けられない場合もある）のため、2食付きはネットの予約から外す（宿泊プランのページの注記で、お電話での相談を案内する）
+  `UPDATE plans SET active = 0 WHERE id = 'dinner' AND active = 1 AND price = 9900 AND updated_at IS NULL`,
 
   // お知らせ（写真は下の images テーブルに保存し、image_key にそのキーを入れる）
   `CREATE TABLE IF NOT EXISTS news (
